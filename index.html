@@ -25,14 +25,14 @@ let audioOn=true;
 function play(n){if(!audioOn)return;const p=POOL[n];if(!p)return;for(let j=0;j<p.els.length;j++){const a=p.els[(p.i+j)%p.els.length];if(a.paused||a.ended){p.i=(p.i+j+1)%p.els.length;a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});return;}}}
 /* 零件:ex/ey 炸开位置,ax/ay 装回位置,rot 炸开旋转,drag 需手拖 */
 const PARTS=[
- {id:'flange',name:'法兰圈',     ex:378,ey:628,ax:302,ay:656,rot:0,   rad:58,tx:0,ty:-52, sx:108,sy:652,ss:1.35,hint:'把法兰圈拖到排污口上'},
- {id:'bowl',  name:'便池·存水弯',ex:208,ey:560,ax:218,ay:512,rot:0,   rad:100,tx:-96,ty:-20,sx:104,sy:492,ss:0.62,hint:'把便池拖到法兰圈上'},
- {id:'tank',  name:'水箱',       ex:94, ey:292,ax:338,ay:262,rot:-.14,rad:72,tx:0,ty:-112, sx:108,sy:452,ss:0.95,hint:'把水箱拖到便池后面'},
- {id:'fill',  name:'进水阀·浮筒',ex:62, ey:492,ax:300,ay:268,rot:.18, rad:58,tx:30,ty:-96, sx:102,sy:560,ss:1.15,hint:'把进水阀拖进水箱左边'},
- {id:'flushv',name:'排水阀',     ex:392,ey:452,ax:368,ay:282,rot:.1,  rad:62,tx:-6,ty:-100,sx:102,sy:560,ss:1.15,hint:'把排水阀拖进水箱右边'},
- {id:'seat',  name:'座圈',       ex:122,ey:660,ax:212,ay:372,rot:-.16,rad:88,tx:-24,ty:-56, sx:142,sy:652,ss:0.88,hint:'把座圈拖到便池上'},
- {id:'cover', name:'马桶盖',     ex:212,ey:248,ax:266,ay:278,rot:-.42,rad:78,tx:-88,ty:-16, sx:100,sy:478,ss:0.92,hint:'把马桶盖立起来装上'},
- {id:'lid',   name:'水箱盖·按钮',ex:338,ey:200,ax:338,ay:168,rot:.12, rad:72,tx:0,ty:50,  sx:132,sy:640,ss:1.05,hint:'最后盖上水箱盖'},
+ {id:'flange',name:'法兰圈',     ex:378,ey:628,ax:302,ay:656,rot:0,   rad:58,tx:0,ty:-52, sx:108,sy:652,ss:1.35,hint:'把法兰圈拖到地面排污口上',fn:'密封排污口，防漏水防臭气'},
+ {id:'bowl',  name:'便池·存水弯',ex:208,ey:560,ax:218,ay:512,rot:0,   rad:100,tx:-96,ty:-20,sx:104,sy:492,ss:0.62,hint:'把便池压到法兰圈上',fn:'存水弯留水封，冲水靠虹吸'},
+ {id:'tank',  name:'水箱',       ex:94, ey:292,ax:338,ay:262,rot:-.14,rad:72,tx:0,ty:-112, sx:108,sy:452,ss:0.95,hint:'把水箱装到便池后面',fn:'储一箱水，冲水时一次放出'},
+ {id:'fill',  name:'进水阀·浮筒',ex:62, ey:492,ax:296,ay:268,rot:.18, rad:58,tx:30,ty:-96, sx:102,sy:560,ss:1.15,hint:'把进水阀装进水箱左侧',fn:'冲完补水，浮筒升起就关水'},
+ {id:'flushv',name:'排水阀·封水片',ex:392,ey:452,ax:344,ay:282,rot:.1, rad:62,tx:-6,ty:-100,sx:102,sy:560,ss:1.15,hint:'把排水阀装到水箱底部中央',fn:'封水片抬起，水箱水冲进便池'},
+ {id:'seat',  name:'座圈',       ex:122,ey:660,ax:212,ay:384,rot:-.16,rad:88,tx:-24,ty:-56, sx:142,sy:652,ss:0.88,hint:'把座圈装到便池口上',fn:'坐的圈，铰链装在便池后部'},
+ {id:'cover', name:'马桶盖',     ex:212,ey:248,ax:254,ay:272,rot:-.42,rad:78,tx:-88,ty:-16, sx:100,sy:478,ss:0.92,hint:'把马桶盖立起来装上',fn:'不用时盖住便池口'},
+ {id:'lid',   name:'水箱盖·按钮',ex:338,ey:200,ax:338,ay:168,rot:.12, rad:72,tx:0,ty:50,  sx:132,sy:640,ss:1.05,hint:'最后盖上水箱盖',fn:'按钮压连杆，抬起封水片'},
 ];
 const P={};PARTS.forEach(p=>{P[p.id]=p;p.x=p.ax;p.y=p.ay;p.r=0;p.locked=false;p.ret=null;p.wig=0;p.bob=Math.random()*6.28;});
 let stage='boom',stageT=0,boomPlayed=false,time=0,currentIdx=0,hinting=false;
@@ -59,9 +59,11 @@ function update(dt){
    PARTS.forEach(p=>{p.x=lerp(p.ax,p.ex,e);p.y=lerp(p.ay,p.ey,e)-Math.sin(e*Math.PI)*26;p.r=p.rot*e;});
    if(stageT>0.95){stage='assemble';stageT=0;placeCurrent();nextHint();}
  }else if(stage==='quizOK'){
-   if(stageT>1.9){stage='flush';stageT=0;flushT=0;play('flush');setSub('冲水！','虹吸把水吸走啦');}
+   if(stageT>1.9){stage='flush';stageT=0;flushT=0;play('flush');setSub('按钮压连杆','封水片抬起，水箱放水');}
  }else if(stage==='flush'){
    flushT+=dt;
+   if(flushT>1.15&&flushT<1.25)setSub('水冲进便池','存水弯形成虹吸');
+   if(flushT>2.15&&flushT<2.25)setSub('封水片落下封住','进水阀补水，浮筒升起关水');
    if(Math.random()<0.75)flowDots.push({t:0});
    flowDots.forEach(d=>d.t+=dt/1.15);flowDots=flowDots.filter(d=>d.t<1.05);
    if(stageT>3.1){stage='end';stageT=0;setSub('你亲手装回来了！','下一集拆啥？你说了算');burst(225,300,36,['#ffd93b','#4ecdc4','#ff8fab','#7bd88a'],220);}
@@ -117,24 +119,24 @@ function drawTrapLabels(alpha){
  ctx.save();ctx.globalAlpha=alpha;
  tag(122,528,'上升路',1);tag(282,458,'堰顶',1);tag(376,536,'下降路',1);tag(104,580,'水封',1);
  ctx.strokeStyle=INK;ctx.lineWidth=3;
- ctx.beginPath();ctx.moveTo(170,540);ctx.lineTo(252,548);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(170,540);ctx.lineTo(262,532);ctx.stroke();
  ctx.beginPath();ctx.moveTo(282,476);ctx.lineTo(282,492);ctx.stroke();
  ctx.beginPath();ctx.moveTo(344,540);ctx.lineTo(310,560);ctx.stroke();
- ctx.beginPath();ctx.moveTo(136,576);ctx.lineTo(212,584);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(136,576);ctx.lineTo(222,568);ctx.stroke();
  ctx.restore();
 }
 function drawTank(x,y,rot){
  ctx.save();ctx.translate(x,y);ctx.rotate(rot);
- const drop=stage==='flush'?clamp(flushT/1.1,0,1)*44-clamp((flushT-1.7)/1.2,0,1)*44:0;
+ const drop=stage==='flush'?clamp((flushT-0.2)/1.2,0,1)*44-clamp((flushT-2.0)/1.0,0,1)*44:0;
  rr(-62,-86,124,172,20);shape('rgba(255,255,255,0.82)');
- rr(-52,-86+34+drop,104,138-drop,14);ctx.fillStyle='rgba(87,200,255,0.55)';ctx.fill();
+ rr(-52,-86+42+drop,104,130-drop,14);ctx.fillStyle='rgba(87,200,255,0.55)';ctx.fill();
  ctx.restore();
 }
 function drawFill(x,y,rot){
  ctx.save();ctx.translate(x,y);ctx.rotate(rot);
  rr(-11,-66,22,132,9);shape('#ffd93b',4);
- const fy=stage==='flush'?clamp(flushT/1.1,0,1)*34-clamp((flushT-1.7)/1.2,0,1)*34:0;
- rr(-30,-6+fy,34,44,12);shape('#ff8fab',4);
+ const fy=stage==='flush'?clamp((flushT-0.2)/1.2,0,1)*34-clamp((flushT-2.0)/1.0,0,1)*34:0;
+ rr(-17,-6+fy,34,44,12);shape('#ff8fab',4); /* 浮筒套在进水阀身上随水位升降 */
  ctx.fillStyle=INK;ctx.beginPath();ctx.arc(0,-66,13,0,6.29);ctx.fill();
  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-66,6,0,6.29);ctx.fill();
  ctx.restore();
@@ -142,16 +144,21 @@ function drawFill(x,y,rot){
 function drawFlushV(x,y,rot,hi){
  ctx.save();ctx.translate(x,y);ctx.rotate(rot);
  if(hi){ctx.strokeStyle='#ffd93b';ctx.lineWidth=6;ctx.beginPath();ctx.arc(0,0,52+Math.sin(time*6)*5,0,6.29);ctx.stroke();}
- rr(-10,-72,20,128,8);shape('#4ecdc4',4);           /* 溢流管 */
- ctx.beginPath();ctx.ellipse(0,58,30,15,0,0,6.29);shape('#2aa79c',4); /* 排水阀座 */
- ctx.beginPath();ctx.ellipse(0,44,24,11,0,0,6.29);shape('#173a5e',3); /* 封水片 */
+ rr(-10,-72,20,128,8);shape('#4ecdc4',4);           /* 溢流管:水位过高从这里溢进便池 */
+ ctx.fillStyle='#0f5f58';ctx.beginPath();ctx.ellipse(0,-72,10,4,0,0,6.29);ctx.fill(); /* 溢流管口 */
+ ctx.beginPath();ctx.ellipse(0,58,30,15,0,0,6.29);shape('#2aa79c',4); /* 排水阀座:水箱底部排水口 */
+ const lift=stage==='flush'?(clamp(flushT/0.3,0,1)-clamp((flushT-1.5)/0.4,0,1)):0;
+ if(lift>0){ctx.strokeStyle='#57c8ff';ctx.lineWidth=7;ctx.lineCap='round';
+   ctx.beginPath();ctx.moveTo(-16,52);ctx.lineTo(-26,86);ctx.moveTo(16,52);ctx.lineTo(26,86);ctx.stroke();} /* 放水水流 */
+ rr(-4,-66-lift*8,8,110,4);shape('#ffd93b',3);       /* 升降柱:按钮连杆顶起它 */
+ ctx.beginPath();ctx.ellipse(0,44-lift*26,24,11,0,0,6.29);shape('#173a5e',3); /* 封水片:抬起放水,落下封住蓄水 */
  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-72,10,0,6.29);ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=INK;ctx.stroke();
  ctx.restore();
 }
 function drawLid(x,y,rot){
  ctx.save();ctx.translate(x,y);ctx.rotate(rot);
  rr(-68,-16,136,32,15);shape('#ffffff');
- const press=stage==='flush'&&flushT<0.35?5:0;
+ const press=stage==='flush'&&flushT<1.5?5:0;
  rr(-26,-30+press,52,18,9);shape('#c0c8d4',4);
  ctx.strokeStyle=INK;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-30+press);ctx.lineTo(0,-13+press);ctx.stroke();
  ctx.restore();
@@ -235,7 +242,17 @@ function draw(){
  LAYER.filter(id=>P[id].locked).forEach(id=>drawPart(P[id]));
  if(stage==='boom')LAYER.forEach(id=>drawPart(P[id]));
  else if(stage==='assemble'&&cur())drawPart(cur()); /* 一次只给一件,不堆屏 */
- if(stage==='quiz'||stage==='quizOK'||stage==='flush')drawTrapLabels(stage==='flush'?0.95:1);
+ if(P.fill.locked&&P.flushv.locked){ctx.save();ctx.strokeStyle='#2aa79c';ctx.lineWidth=5;ctx.lineCap='round';
+   ctx.beginPath();ctx.moveTo(296,206);ctx.quadraticCurveTo(322,190,344,206);ctx.stroke();ctx.restore();} /* 补水管 */
+ if(stage==='quiz'||stage==='quizOK'||stage==='flush'||stage==='end'){
+   drawTrapLabels(stage==='flush'?0.95:1);
+   if(stage!=='quiz'){tag(398,238,'溢流管',1);tag(398,316,'封水片',1);}
+   ctx.strokeStyle=INK;ctx.lineWidth=3;
+   ctx.beginPath();ctx.moveTo(362,240);ctx.lineTo(350,244);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(358,318);ctx.lineTo(346,324);ctx.stroke();
+   if(stage==='flush'){ctx.strokeStyle='#173a5e';ctx.lineWidth=5;ctx.lineCap='round';
+     ctx.beginPath();ctx.moveTo(330,186);ctx.lineTo(340,216);ctx.moveTo(356,186);ctx.lineTo(348,216);ctx.stroke();} /* 按钮连杆 */
+ }
  particles.forEach(q=>{ctx.globalAlpha=1-q.t/q.life;ctx.fillStyle=q.c;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,6.29);ctx.fill();ctx.globalAlpha=1;});
  /* 顶部进度 */
  const done=PARTS.filter(p=>p.locked).length;
@@ -315,7 +332,7 @@ function lockCurrent(){
  play('click');burst(p.ax,p.ay,26,['#ffd93b','#4ecdc4','#ffffff'],180);
  currentIdx++;
  if(currentIdx>=PARTS.length){stage='quiz';stageT=0;setSub('咔哒！8 件全装上了','先猜一个问题');}
- else{placeCurrent();setSub('咔哒！'+p.name+'装好','还差 '+(PARTS.length-currentIdx)+' 件');setTimeout(nextHint,750);}
+ else{placeCurrent();setSub('咔哒！'+p.name,p.fn);setTimeout(nextHint,1250);}
 }
 function endPointer(){
  hinting=false;
