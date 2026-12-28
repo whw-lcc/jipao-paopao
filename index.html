@@ -37,15 +37,26 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
 #killPanel{padding:6px 10px;text-align:right;min-width:86px}
 #kills{font-size:19px;font-weight:900;line-height:1;color:#ffb0a0}
 #killPanel small{font-size:10.5px;color:#9db4cc}
+#threatBar{position:relative;height:5px;border-radius:3px;background:rgba(0,0,0,.55);overflow:hidden;margin-top:5px}
+#threatFill{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);border-radius:3px;
+ background:linear-gradient(90deg,#ffb43c,#ff2e2e);box-shadow:0 0 9px rgba(255,60,30,.85);transition:transform .25s}
+#threatTxt{font-size:10px;color:#ffb0a0;font-weight:700;margin-top:2px;letter-spacing:.05em}
+#comboTag{top:calc(env(safe-area-inset-top,0px) + 100px);left:auto;right:12px;text-align:right;font-size:21px;font-weight:900;
+ color:#ff8a5e;letter-spacing:.1em;text-shadow:0 0 16px rgba(255,110,40,.8),0 2px 6px #000;opacity:0;transition:opacity .25s}
+.statChip{display:inline-block;margin-top:7px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;
+ color:#ffe9c4;background:rgba(255,170,60,.14);border:1px solid rgba(255,190,90,.45)}
 #soundBtn{pointer-events:auto;width:40px;height:40px;border-radius:13px;font-size:19px;display:flex;align-items:center;justify-content:center}
-#buildBar{top:calc(env(safe-area-inset-top,0px) + 74px);padding:0 10px;display:none;gap:5px}
-.slot{width:38px;height:38px;border-radius:11px;position:relative;display:flex;align-items:center;justify-content:center;font-size:19px;
- background:linear-gradient(180deg,rgba(16,28,48,.85),rgba(8,13,24,.75));border:1px solid rgba(140,190,255,.35);box-shadow:0 3px 10px rgba(0,0,0,.5)}
+#buildBar{top:calc(env(safe-area-inset-top,0px) + 96px);padding:0 10px;display:none;gap:5px}
+.slot{width:38px;height:38px;border-radius:11px;position:relative;display:flex;align-items:center;justify-content:center;font-size:19px;overflow:hidden;
+ background:linear-gradient(180deg,rgba(20,34,58,.9),rgba(8,13,24,.8));border:1px solid rgba(140,190,255,.4);
+ box-shadow:0 3px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+.slot::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;transform-origin:left;
+ transform:scaleX(var(--cd,1));background:linear-gradient(90deg,#2fd8ff,#7df3ff);box-shadow:0 0 7px rgba(80,210,255,.9)}
 .slot.super{border-color:#ffd76e;box-shadow:0 0 14px rgba(255,190,60,.75)}
 .slot em{position:absolute;right:-3px;bottom:-4px;font-style:normal;font-size:9.5px;font-weight:900;background:#0b1626;border:1px solid rgba(255,255,255,.4);
  border-radius:7px;padding:0 4px;color:#7df3ff}
 .slot.passive{width:30px;height:30px;font-size:15px;border-radius:9px;opacity:.94}
-#bossBar{top:calc(env(safe-area-inset-top,0px) + 122px);padding:0 34px;display:none;text-align:center}
+#bossBar{top:calc(env(safe-area-inset-top,0px) + 148px);padding:0 34px;display:none;text-align:center}
 #bossBar .name{font-weight:900;color:#ff6b5e;letter-spacing:.35em;font-size:14px;text-shadow:0 0 12px rgba(255,40,20,.8),0 2px 4px #000;margin-bottom:4px}
 #bossFill{background:linear-gradient(90deg,#c40000,#ff5147);box-shadow:0 0 14px rgba(255,40,20,.9)}
 #announce{top:26%;text-align:center;opacity:0;transform:scale(1.6)}
@@ -53,6 +64,9 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
  text-shadow:0 0 24px rgba(255,160,30,.65),0 3px 0 #6e1d00,0 6px 18px rgba(0,0,0,.85)}
 #announce .sub{font-size:16px;font-weight:700;color:#eaf3ff;text-shadow:0 2px 8px #000;margin-top:2px}
 #announce.show{animation:ann 1.9s ease-out forwards}
+#announce.small{top:19%}
+#announce.small .big{font-size:min(26px,6.8vw)}
+#announce.small .sub{font-size:13px}
 @keyframes ann{0%{opacity:0;transform:scale(1.7)}12%{opacity:1;transform:scale(1)}78%{opacity:1}100%{opacity:0;transform:scale(.96)}}
 #hint{bottom:calc(env(safe-area-inset-bottom,0px) + 16px);text-align:center;font-size:15px;font-weight:700;color:#dbe9fa;
  text-shadow:0 2px 8px #000;opacity:0;transition:opacity .5s}
@@ -140,12 +154,12 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
     <div class="bar"><i id="hpFill"></i><b id="hpTxt">100 / 100</b></div>
     <div class="bar" id="xpBar"><i id="xpFill"></i></div>
    </div>
-   <div id="midPanel" class="panel"><div id="timer">0:00</div><div id="diffTag">尸潮强度 1</div></div>
+   <div id="midPanel" class="panel"><div id="timer">0:00</div><div id="diffTag">尸潮强度 1</div><div id="threatBar"><i id="threatFill"></i></div><div id="threatTxt">在屏僵尸 <b id="threatNum">0</b></div></div>
    <div id="killPanel" class="panel"><div id="kills">0</div><small>击杀</small></div>
    <button id="soundBtn" class="panel" aria-label="声音">🔊</button>
  </div>
  </div>
- <div id="buildBar" class="ui"></div>
+ <div id="buildBar" class="ui"></div><div id="comboTag" class="ui"></div>
  <div id="bossBar" class="ui"><div class="name">☠ 尸 王 ☠</div><div class="bar"><i id="bossFill"></i></div></div>
  <div id="announce" class="ui"><div class="big"></div><div class="sub"></div></div>
  <div id="hint" class="ui">拖动走位 · 武器自动开火 · 捡经验升级选武器</div>
@@ -155,11 +169,11 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
    <h1 class="gameTitle">守 路</h1>
    <div class="gameSub">无 限 尸 潮</div>
    <div class="tagline">一个人 · 一条夜路 · 尸潮永不停</div>
-   <div class="modeTag">∞ 无限模式 · 越久越猛</div>
+   <div class="modeTag">∞ 无限模式 · 尸潮压境 · 越久越猛</div>
   </div>
   <div class="bestLine" id="bestLine"></div>
   <button id="startBtn" class="bigBtn">▶ 开始守路</button>
-  <div class="howto"><b>拖动</b>走位，枪自己响<br>升级<b>三选一</b>：新武器 / 强化 / 进化超武<br>活得越久，尸潮越密、越快、越硬</div>
+  <div class="howto"><b>拖动</b>走位，枪自己响<br>升级<b>三选一</b>：新武器 / 强化 / 进化超武<br>武器有射程短板，走位才是命<br>活得越久，尸潮越密、越快、越硬</div>
  </div>
 
  <div id="overScreen" class="screen">
@@ -216,14 +230,25 @@ const AU = {
         if (!AC) return;
         this.ctx = new AC({ latencyHint: 'interactive' });
         const comp = this.ctx.createDynamicsCompressor();
-        comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 12;
+        comp.threshold.value = -11; comp.knee.value = 14; comp.ratio.value = 9;
         comp.attack.value = 0.002; comp.release.value = 0.16;
         comp.connect(this.ctx.destination);
         this.master = this.ctx.createGain();
         this.master.gain.value = this.muted ? 0 : 1.0;
         this.master.connect(comp);
-        this.sfx = this.ctx.createGain(); this.sfx.gain.value = 1.0; this.sfx.connect(this.master);
-        this.mus = this.ctx.createGain(); this.mus.gain.value = 0.42; this.mus.connect(this.master);
+        this.sfx = this.ctx.createGain(); this.sfx.gain.value = 0.96; this.sfx.connect(this.master);
+        this.mus = this.ctx.createGain(); this.mus.gain.value = 0.36; this.mus.connect(this.master);
+        // 程序混响：夜路空间感（枪声尾巴/僵尸吼/爆炸）
+        try {
+          const irLen = Math.floor(this.ctx.sampleRate * 1.15);
+          const ir = this.ctx.createBuffer(2, irLen, this.ctx.sampleRate);
+          for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch);
+            for (let i = 0; i < irLen; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / irLen, 2.6) * 0.55; }
+          this.verb = this.ctx.createConvolver(); this.verb.buffer = ir;
+          this.verbGain = this.ctx.createGain(); this.verbGain.gain.value = 0.34;
+          this.verb.connect(this.verbGain); this.verbGain.connect(this.master);
+          this.sfx.connect(this.verb);
+        } catch (e) { this.verb = null; }
         // 静音 buffer 解锁
         const b = this.ctx.createBuffer(1, 2205, 22050);
         const s = this.ctx.createBufferSource(); s.buffer = b; s.connect(this.ctx.destination); s.start(0);
@@ -259,11 +284,13 @@ const AU = {
     }
     return this._nb;
   },
-  noise(dur, type, freq, peak, pan, bus) {
+  noise(dur, type, freq, peak, pan, bus, delay, freqEnd) {
     if (!this.ctx || this.muted) return;
-    const c = this.ctx, t = c.currentTime;
+    const c = this.ctx, t = c.currentTime + (delay || 0);
     const src = c.createBufferSource(); src.buffer = this.noiseBuf(); src.loop = true;
-    const f = c.createBiquadFilter(); f.type = type; f.frequency.value = freq;
+    const f = c.createBiquadFilter(); f.type = type; f.frequency.setValueAtTime(freq, t);
+    if (freqEnd) f.frequency.exponentialRampToValueAtTime(Math.max(30, freqEnd), t + dur);
+    f.Q.value = type === 'bandpass' ? 0.9 : 0.55;
     const g = c.createGain();
     g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     let out = g;
@@ -296,45 +323,84 @@ const AU = {
     src.connect(f); f.connect(g); g.connect(this.mus);
     src.start(); lfo.start();
   },
-  startBgm() { // 暗黑脉冲 BGM：低音心跳 + 稀疏钢琴单音，强度随尸潮涨
+  startBgm() { // 分层配乐：心跳底鼓+贝斯+踩镲+弦乐垫，强度随尸潮/血量涨
     if (this.bgmTimer) return;
     const notes = [110, 110, 130.81, 98, 110, 110, 164.81, 146.83];
     this.bgmTimer = setInterval(() => {
       if (!this.ctx || this.muted || S.mode !== 'play') return;
-      const inten = clamp(0.35 + S.time / 420, 0.35, 1);
+      const alive = (window.__game && window.__game.scene) ? window.__game.scene.zombies.filter(z => !z.dead).length : 0;
+      const inten = clamp(0.34 + S.time / 360 + alive / 90 + (S.hp / S.hpMax < 0.35 ? 0.22 : 0), 0.34, 1);
       const n = notes[this.beat % notes.length];
-      this.tone('sine', n, n * 0.99, 0.42, 0.5 * inten, 0, 0, this.mus);
-      this.tone('triangle', n * 2, n * 2, 0.3, 0.12 * inten, 0, 0, this.mus);
-      if (this.beat % 2 === 0) this.noise(0.05, 'highpass', 6000, 0.05 * inten, 0, this.mus);
-      if (this.beat % 8 === 6) this.tone('sine', n * 4, n * 3.98, 0.9, 0.1, rr(-0.5, 0.5), 0.1, this.mus);
+      // 底鼓心跳
+      this.tone('sine', 118, 38, 0.24, 0.62 * inten, 0, 0, this.mus);
+      // 贝斯
+      this.tone('sawtooth', n / 2, n / 2, 0.34, 0.16 * inten, 0, 0, this.mus);
+      this.tone('triangle', n, n * 0.99, 0.4, 0.34 * inten, 0, 0, this.mus);
+      if (this.beat % 2 === 1) this.noise(0.035, 'highpass', 7500, 0.055 * inten, rr(-0.3, 0.3), this.mus);
+      if (inten > 0.58 && this.beat % 4 === 2) this.noise(0.09, 'bandpass', 1900, 0.1 * inten, 0, this.mus, 0, 900);
+      if (this.beat % 8 === 6) { // 弦乐垫（双失谐）
+        this.tone('sawtooth', n * 2, n * 2 * 0.995, 1.5, 0.045, -0.35, 0.05, this.mus);
+        this.tone('sawtooth', n * 2 * 1.003, n * 2, 1.5, 0.045, 0.35, 0.05, this.mus);
+        this.tone('sine', n * 4, n * 3.98, 0.9, 0.07, rr(-0.5, 0.5), 0.1, this.mus);
+      }
       this.beat++;
-    }, 428);
+    }, 414);
   },
-  shot(kind) {
+  shot(kind, pan) {
+    pan = pan || 0;
+    const mech = d => { this.noise(0.028, 'bandpass', 3400, 0.22, pan, null, d, 1800);
+      this.noise(0.02, 'highpass', 5200, 0.12, pan, null, d + 0.035); };
     if (kind === 'shotgun') {
-      this.noise(0.34, 'lowpass', 3200, 1.0); this.noise(0.16, 'highpass', 900, 0.8);
-      this.tone('sine', 130, 36, 0.34, 1.0); this.tone('square', 190, 52, 0.2, 0.55);
+      this.noise(0.3, 'lowpass', 3600, 1.0, pan, null, 0, 420);
+      this.noise(0.1, 'highpass', 1100, 0.72, pan);
+      this.tone('sine', 138, 34, 0.34, 1.0, pan); this.tone('square', 205, 48, 0.18, 0.42, pan);
+      mech(0.34); mech(0.47); // 上膛
     } else if (kind === 'sniper') {
-      this.noise(0.42, 'bandpass', 1600, 1.0); this.tone('sine', 160, 34, 0.4, 1.0);
-      this.tone('sawtooth', 2400, 300, 0.3, 0.16);
+      this.noise(0.16, 'bandpass', 2100, 1.0, pan, null, 0, 500);
+      this.noise(0.5, 'lowpass', 900, 0.5, pan, null, 0.06, 180); // 远处回响
+      this.tone('sine', 168, 32, 0.42, 1.0, pan);
+      this.tone('sawtooth', 2900, 260, 0.26, 0.13, pan);
+      mech(0.52);
     } else if (kind === 'launcher') {
-      this.noise(0.3, 'lowpass', 900, 0.95); this.tone('sine', 110, 40, 0.36, 0.95);
+      this.noise(0.26, 'lowpass', 1000, 0.92, pan, null, 0, 260);
+      this.tone('sine', 118, 38, 0.34, 0.92, pan);
+      this.tone('sine', 620, 1480, 0.42, 0.07, pan, 0.05); // 弹道呼啸
+    } else if (kind === 'drone') {
+      this.tone('square', 1320, 420, 0.07, 0.16, pan);
+      this.noise(0.045, 'highpass', 2600, 0.2, pan);
     } else {
-      this.noise(0.11, 'highpass', 1300, 0.82); this.noise(0.05, 'bandpass', 3000, 0.5);
-      this.tone('sine', 150, 42, 0.15, 0.72); this.tone('square', 260, 70, 0.08, 0.34);
+      this.noise(0.085, 'highpass', 1500, 0.78, pan, null, 0, 700);
+      this.noise(0.045, 'bandpass', 3200, 0.42, pan);
+      this.tone('sine', 158, 40, 0.14, 0.68, pan); this.tone('square', 275, 68, 0.07, 0.27, pan);
+      if (Math.random() < 0.5) mech(0.055);
     }
-    if (Math.random() < 0.35) this.tone('triangle', 5400, 3900, 0.06, 0.07, rr(0.2, 0.8), 0.1);
+    if (Math.random() < 0.3) this.tone('triangle', rr(4800, 6200), 3600, 0.055, 0.055, clamp(pan + rr(0.2, 0.7), -1, 1), rr(0.14, 0.3)); // 弹壳落地
   },
-  boom(big) {
-    this.noise(big ? 0.85 : 0.5, 'lowpass', big ? 700 : 1100, 1.0);
-    this.tone('sine', big ? 95 : 120, 30, big ? 0.8 : 0.5, 1.0);
+  flameSnd(pan) { this.noise(0.22, 'lowpass', 1700, 0.3, pan || 0, null, 0, 520);
+    this.noise(0.16, 'bandpass', 650, 0.2, pan || 0, null, 0, 240); },
+  sawSnd(pan) { this.tone('sawtooth', rr(150, 190), 90, 0.1, 0.13, pan || 0);
+    this.noise(0.08, 'bandpass', 2700, 0.16, pan || 0, null, 0, 1500); },
+  beep(pan) { this.tone('square', 1760, 1760, 0.055, 0.12, pan || 0); },
+  boom(big, pan) {
+    pan = pan || 0;
+    this.noise(0.07, 'highpass', 1800, 0.75, pan); // 爆轰前沿
+    this.noise(big ? 0.9 : 0.55, 'lowpass', big ? 760 : 1150, 1.0, pan, null, 0, 90);
+    this.tone('sine', big ? 98 : 124, 28, big ? 0.85 : 0.55, 1.0, pan);
+    this.noise(big ? 0.7 : 0.4, 'bandpass', 480, 0.32, pan, null, 0.05, 140); // 碎屑
   },
-  zap() { this.tone('sawtooth', 2600, 240, 0.16, 0.3); this.noise(0.12, 'highpass', 3800, 0.34); },
-  frost() { this.tone('sine', 1500, 2600, 0.35, 0.22); this.noise(0.3, 'highpass', 5200, 0.16); },
-  saw() { this.noise(0.09, 'bandpass', 2400, 0.2); },
-  hit() { this.noise(0.06, 'lowpass', 1000, 0.3); },
+  zap(pan) { pan = pan || 0;
+    for (let i = 0; i < 3; i++) this.noise(0.07, 'highpass', rr(3200, 5600), 0.3, pan, null, i * 0.045);
+    this.tone('sawtooth', 2800, 220, 0.18, 0.26, pan);
+    this.tone('sine', 190, 52, 0.2, 0.4, pan); },
+  frost() { this.tone('sine', 1400, 2700, 0.38, 0.2); this.noise(0.34, 'highpass', 5400, 0.17, 0, null, 0, 9000);
+    [3200, 4100, 5200].forEach((f, i) => this.tone('triangle', f, f * 0.72, 0.22, 0.09, rr(-0.6, 0.6), 0.05 + i * 0.06)); },
+  saw(pan) { this.sawSnd(pan); },
+  hit(pan) { const now = performance.now(); if (now - (this._hitT || 0) < 55) return; this._hitT = now;
+    this.noise(0.055, 'lowpass', 1050, 0.26, pan || 0, null, 0, 420);
+    this.tone('sine', 210, 88, 0.06, 0.14, pan || 0); },
   crit() { this.tone('sawtooth', 980, 200, 0.15, 0.34); this.noise(0.1, 'bandpass', 2000, 0.42); },
-  die(pan, big) {
+  die(pan, big) { const now = performance.now();
+    if (!big && now - (this._dieT || 0) < 90) return; this._dieT = now;
     this.tone('sawtooth', big ? 105 : 175, 40, big ? 0.95 : 0.42, big ? 0.72 : 0.4, pan);
     this.noise(big ? 0.7 : 0.26, 'lowpass', 650, big ? 0.85 : 0.44, pan);
   },
@@ -386,26 +452,40 @@ const ACTIVES = {
   grenade:  { icon: '🧨', name: '弹跳手雷', col: '#ffb0d8', pair: 'dmg',   evoName: '💣 集束炸弹',   desc: lv => '手雷在尸群里弹跳连环爆炸' },
 };
 const PASSIVES = {
-  dmg:    { icon: '💪', name: '火力强化', col: '#ff5a4e', desc: '全部伤害 +18%' },
-  rate:   { icon: '⏩', name: '急速扳机', col: '#ffc94d', desc: '攻击速度 +14%，技能冷却 -10%' },
-  crit:   { icon: '🎯', name: '弱点瞄准', col: '#ff8ad8', desc: '暴击率 +9%（暴击 2.2 倍）' },
-  area:   { icon: '💣', name: '爆破专家', col: '#ff9a2e', desc: '范围伤害半径 +22%' },
-  magnet: { icon: '🧲', name: '经验磁石', col: '#2fd8ff', desc: '经验拾取范围 +45%' },
-  speed:  { icon: '👟', name: '疾跑战靴', col: '#7dff8a', desc: '移动速度 +12%' },
-  vitality:{ icon: '❤️', name: '强健体魄', col: '#ff6b81', desc: '生命上限 +25 并回复 25' },
-  armor:  { icon: '🛡️', name: '防暴护甲', col: '#b78bff', desc: '受到伤害 -12%' },
-  xp:     { icon: '📈', name: '战斗直觉', col: '#ffe45e', desc: '经验获取 +20%' },
+  dmg:    { icon: '💪', name: '火力强化', col: '#ff5a4e', desc: '全部伤害 +13%' },
+  rate:   { icon: '⏩', name: '急速扳机', col: '#ffc94d', desc: '攻击速度 +10%，技能冷却 -7%' },
+  crit:   { icon: '🎯', name: '弱点瞄准', col: '#ff8ad8', desc: '暴击率 +7%（暴击 1.85 倍）' },
+  area:   { icon: '💣', name: '爆破专家', col: '#ff9a2e', desc: '范围伤害半径 +16%' },
+  magnet: { icon: '🧲', name: '经验磁石', col: '#2fd8ff', desc: '经验拾取范围 +35%' },
+  speed:  { icon: '👟', name: '疾跑战靴', col: '#7dff8a', desc: '移动速度 +9%' },
+  vitality:{ icon: '❤️', name: '强健体魄', col: '#ff6b81', desc: '生命上限 +20 并回复 20' },
+  armor:  { icon: '🛡️', name: '防暴护甲', col: '#b78bff', desc: '受到伤害 -10%' },
+  xp:     { icon: '📈', name: '战斗直觉', col: '#ffe45e', desc: '经验获取 +15%' },
+};
+
+/* 升级卡数值（与实际平衡一致） */
+const WSTAT = {
+  gun: lv => '伤害 ' + Math.round(14 + lv * 3.8) + ' · 射程中 · 射速快',
+  shotgun: lv => '弹丸 ' + (4 + lv) + ' 发 · 近距爆发 · 远距衰减',
+  sniper: lv => '伤害 ' + Math.round(65 + lv * 30) + ' · 穿透 ' + (2 + lv) + ' · 冷却长',
+  launcher: lv => '爆炸 ' + Math.round(38 + lv * 16) + ' · 范围 ' + (58 + lv * 6),
+  saw: lv => '绞肉 ' + Math.round(24 + lv * 10.5) + ' · 贴身防线',
+  flame: lv => '每秒 ' + Math.round(28 + lv * 15) + ' · 短射程锥形',
+  lightning: lv => '跳跃 ' + (2 + lv) + ' 只 · 伤害 ' + Math.round(34 + lv * 16),
+  frost: lv => '冰爆 ' + Math.round(36 + lv * 17) + ' · 全场减速',
+  drone: lv => '伴飞 ' + (1 + Math.floor((lv - 1) / 2)) + ' 架 · 自动索敌',
+  grenade: lv => '弹跳爆炸 ' + Math.round(36 + lv * 15) + ' · 范围 ' + (56 + lv * 6),
 };
 
 /* ================= 规则状态 ================= */
 const S = {};
 function resetRun() {
   Object.assign(S, {
-    mode: 'title', time: 0, kills: 0, level: 1, xp: 0, xpNeed: 4,
+    mode: 'title', time: 0, kills: 0, level: 1, xp: 0, xpNeed: 5,
     hp: 120, hpMax: 120, streak: 0, streakT: 0, bestStreak: 0,
     actives: { gun: { lv: 1, evo: false, cd: 0 } }, passives: {},
     refresh: 3, pendingLevels: 0, hurtCd: 0, boss: null,
-    surgeT: 55, eliteT: 38, bossT: 85, diffShown: 1, chestDrops: 0,
+    surgeT: 55, eliteT: 38, bossT: 80, diffShown: 1, chestDrops: 0,
   });
 }
 resetRun();
@@ -414,15 +494,15 @@ const aLv = id => S.actives[id] ? S.actives[id].lv : 0;
 const aEvo = id => !!(S.actives[id] && S.actives[id].evo);
 function mods() {
   return {
-    dmg: 1 + pLv('dmg') * 0.18,
-    rate: 1 + pLv('rate') * 0.14,
-    cd: Math.pow(0.9, pLv('rate')),
-    crit: 0.06 + pLv('crit') * 0.09,
-    area: 1 + pLv('area') * 0.22,
-    magnet: 190 * (1 + pLv('magnet') * 0.45),
-    speed: 1 + pLv('speed') * 0.12,
-    armor: Math.pow(0.88, pLv('armor')),
-    xpMul: 1 + pLv('xp') * 0.2,
+    dmg: 1 + pLv('dmg') * 0.13,
+    rate: 1 + pLv('rate') * 0.10,
+    cd: Math.pow(0.93, pLv('rate')),
+    crit: 0.05 + pLv('crit') * 0.07,
+    area: 1 + pLv('area') * 0.16,
+    magnet: 155 * (1 + pLv('magnet') * 0.35),
+    speed: 1 + pLv('speed') * 0.09,
+    armor: Math.pow(0.90, pLv('armor')),
+    xpMul: 1 + pLv('xp') * 0.15,
   };
 }
 /* 难度曲线：随时间无限递增 */
@@ -430,15 +510,15 @@ function difficulty(t) {
   const m = t / 60;
   return {
     level: 1 + Math.floor(m),
-    hpMul: 1 + m * 0.42 + Math.pow(m, 1.7) * 0.13,
-    spMul: Math.min(1.85, 1 + m * 0.055),
-    dmgMul: 1 + m * 0.16,
-    spawnEvery: Math.max(0.17, 1.28 * Math.pow(0.84, m)),
-    batch: 1 + Math.floor(m * 0.9),
-    cap: Math.min(72, 11 + Math.floor(m * 6.5)),
-    fastP: t < 22 ? 0 : Math.min(0.34, 0.1 + m * 0.03),
-    bruteP: t < 70 ? 0 : Math.min(0.13, 0.035 + m * 0.012),
-    eliteP: t < 50 ? 0 : Math.min(0.05, 0.012 + m * 0.005),
+    hpMul: 1 + m * 0.37 + Math.pow(m, 1.56) * 0.11,
+    spMul: Math.min(1.95, 1 + m * 0.062),
+    dmgMul: 1 + m * 0.2,
+    spawnEvery: Math.max(0.15, 1.12 * Math.pow(0.84, m)),
+    batch: 2 + Math.floor(m * 0.85),
+    cap: Math.min(88, 17 + Math.floor(m * 6.5)),
+    fastP: t < 10 ? 0 : Math.min(0.38, 0.14 + m * 0.035),
+    bruteP: t < 42 ? 0 : Math.min(0.16, 0.045 + m * 0.014),
+    eliteP: t < 45 ? 0 : Math.min(0.055, 0.014 + m * 0.005),
   };
 }
 
@@ -479,6 +559,18 @@ class GameScene extends Phaser.Scene {
     this.flameG = this.add.graphics().setDepth(26);
     this.fxG = this.add.graphics().setDepth(44);
     this.buildFog();
+    // 环境氛围：飘浮余烬/尘埃 + 路灯光晕池（随路滚动）
+    this.embers = [];
+    for (let i = 0; i < 26; i++) {
+      const e = this.add.circle(rr(0, W), rr(0, H), rr(1, 2.6), Math.random() < 0.6 ? 0xffb45e : 0x9adcff, rr(0.25, 0.7)).setDepth(14);
+      this.embers.push({ o: e, vx: rr(-13, 13), vy: rr(16, 44), ph: rr(0, 6.28) });
+    }
+    this.lightPools = [];
+    for (let i = 0; i < 4; i++) {
+      const lp = this.add.image(i % 2 ? 66 : W - 66, i * 230 + 90, 'glow')
+        .setDisplaySize(230, 150).setDepth(2).setAlpha(0.16).setTint(0xffa04d);
+      this.lightPools.push(lp);
+    }
     // 输入：拖动走位（手指下方留位防遮挡）
     this.dragging = false;
     this.input.on('pointerdown', p => { AU.unlock(); this.dragging = true; this.setTarget(p); });
@@ -563,6 +655,47 @@ class GameScene extends Phaser.Scene {
       c.fillStyle = g; c.beginPath(); c.ellipse(20, 6, 20, 3.6, 0, 0, 7); c.fill();
       c.fillStyle = '#fff'; c.beginPath(); c.ellipse(34, 6, 6, 2.4, 0, 0, 7); c.fill();
     });
+    this.canvasTex('pellet', 32, 10, c => {
+      const g = c.createLinearGradient(0, 0, 32, 0);
+      g.addColorStop(0, 'rgba(255,110,30,0)'); g.addColorStop(0.55, 'rgba(255,150,50,0.75)'); g.addColorStop(1, '#ffe9c4');
+      c.fillStyle = g; c.beginPath(); c.ellipse(16, 5, 16, 2.6, 0, 0, 7); c.fill();
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(27, 5, 2.6, 0, 7); c.fill();
+    });
+    this.canvasTex('rail', 96, 14, c => {
+      const g = c.createLinearGradient(0, 0, 96, 0);
+      g.addColorStop(0, 'rgba(80,200,255,0)'); g.addColorStop(0.45, 'rgba(125,243,255,0.65)');
+      g.addColorStop(0.85, '#eaffff'); g.addColorStop(1, '#ffffff');
+      c.fillStyle = g; c.beginPath(); c.ellipse(48, 7, 48, 3.2, 0, 0, 7); c.fill();
+      c.fillStyle = 'rgba(255,255,255,0.95)'; c.beginPath(); c.ellipse(62, 7, 30, 1.5, 0, 0, 7); c.fill();
+      c.beginPath(); c.arc(90, 7, 4.2, 0, 7); c.fill();
+    });
+    this.canvasTex('bolt', 36, 12, c => {
+      const g = c.createLinearGradient(0, 0, 36, 0);
+      g.addColorStop(0, 'rgba(60,255,140,0)'); g.addColorStop(0.6, 'rgba(125,255,170,0.8)'); g.addColorStop(1, '#eaffea');
+      c.fillStyle = g; c.beginPath(); c.ellipse(18, 6, 18, 3, 0, 0, 7); c.fill();
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(31, 6, 2.8, 0, 7); c.fill();
+    });
+    this.canvasTex('shellProj', 44, 20, c => {
+      c.translate(22, 10);
+      const g = c.createLinearGradient(0, -7, 0, 7);
+      g.addColorStop(0, '#ffd9a8'); g.addColorStop(0.45, '#c85a28'); g.addColorStop(1, '#5e2410');
+      c.fillStyle = g; c.beginPath();
+      c.moveTo(-16, -6); c.lineTo(8, -6); c.quadraticCurveTo(20, -3, 21, 0);
+      c.quadraticCurveTo(20, 3, 8, 6); c.lineTo(-16, 6); c.closePath(); c.fill();
+      c.fillStyle = '#ffe45e'; c.fillRect(-4, -6, 4, 12);
+      c.fillStyle = '#8a2d12'; c.beginPath();
+      c.moveTo(-16, -6); c.lineTo(-21, -10); c.lineTo(-19, 0); c.lineTo(-21, 10); c.lineTo(-16, 6); c.closePath(); c.fill();
+    });
+    this.canvasTex('grenadeProj', 32, 32, c => {
+      c.translate(16, 17);
+      const g = c.createRadialGradient(-4, -5, 2, 0, 0, 13);
+      g.addColorStop(0, '#9fb8a4'); g.addColorStop(0.55, '#3f5a44'); g.addColorStop(1, '#18261c');
+      c.fillStyle = g; c.beginPath(); c.arc(0, 0, 12, 0, 7); c.fill();
+      c.strokeStyle = 'rgba(0,0,0,0.45)'; c.lineWidth = 1.6;
+      for (const y of [-6, 0, 6]) { c.beginPath(); c.moveTo(-11, y); c.quadraticCurveTo(0, y + 3, 11, y); c.stroke(); }
+      c.fillStyle = '#c8d6c8'; c.fillRect(-3.4, -16, 6.8, 6);
+      c.fillStyle = '#ff5147'; c.beginPath(); c.arc(0, -13, 2.2, 0, 7); c.fill();
+    });
     this.canvasTex('shell', 12, 6, c => {
       c.fillStyle = '#e8b84b'; c.fillRect(0, 1, 9, 4);
       c.fillStyle = '#fff0b0'; c.fillRect(0, 1, 9, 1.6);
@@ -632,13 +765,22 @@ class GameScene extends Phaser.Scene {
     $('kills').textContent = S.kills;
     $('timer').textContent = fmtTime(S.time);
     $('diffTag').textContent = '尸潮强度 ' + difficulty(S.time).level;
+    const aliveN = this.zombies ? this.zombies.filter(z => !z.dead && z.y > -20).length : 0;
+    const th = $('threatFill'); if (th) th.style.transform = 'scaleX(' + clamp(aliveN / 42, 0, 1) + ')';
+    const tn = $('threatNum'); if (tn) tn.textContent = aliveN;
+    const cb = $('comboTag');
+    if (cb) { cb.textContent = S.streak >= 8 ? '连杀 x' + S.streak : ''; cb.style.opacity = S.streak >= 8 ? '1' : '0'; }
+    document.querySelectorAll('#buildBar .slot[data-w]').forEach(el => {
+      const a = S.actives[el.dataset.w];
+      if (a) el.style.setProperty('--cd', clamp(1 - Math.max(0, a.cd) / 1.6, 0, 1));
+    });
     if (S.boss && !S.boss.dead) $('bossFill').style.transform = 'scaleX(' + clamp(S.boss.hp / S.boss.hpMax, 0, 1) + ')';
   }
   syncBuild() {
     const bar = $('buildBar'); bar.innerHTML = '';
     for (const [id, a] of Object.entries(S.actives)) {
       const d = document.createElement('div');
-      d.className = 'slot' + (a.evo ? ' super' : '');
+      d.className = 'slot' + (a.evo ? ' super' : ''); d.dataset.w = id;
       d.innerHTML = ACTIVES[id].icon + '<em>' + (a.evo ? '超' : a.lv) + '</em>';
       d.title = a.evo ? ACTIVES[id].evoName : ACTIVES[id].name;
       bar.appendChild(d);
@@ -650,8 +792,9 @@ class GameScene extends Phaser.Scene {
       bar.appendChild(d);
     }
   }
-  announce(big, sub, color) {
+  announce(big, sub, color, small) {
     const el = $('announce');
+    el.classList.toggle('small', !!small);
     el.querySelector('.big').textContent = big;
     el.querySelector('.big').style.color = color || '#ffd76e';
     el.querySelector('.sub').textContent = sub || '';
@@ -679,7 +822,7 @@ class GameScene extends Phaser.Scene {
     resetRun(); S.mode = 'play';
     this.heroPos = { x: W / 2, y: 640 }; this.heroTarget = { x: W / 2, y: 640 };
     this.hero.setAlpha(1).setRotation(0).clearTint();
-    this.spawnT = 0.25;
+    this.spawnT = 0.55;
     $('titleScreen').style.display = 'none';
     $('overScreen').style.display = 'none';
     $('upgrade').style.display = 'none';
@@ -690,8 +833,9 @@ class GameScene extends Phaser.Scene {
     setTimeout(() => { hint.style.opacity = '0'; }, 4600);
     this.announce('尸潮来了！', '无限模式 · 活得越久越猛', '#ff5147');
     AU.horn(); AU.groan(0, true);
-    // 开局先刷一小波，立刻有事干
-    for (let i = 0; i < 5; i++) this.spawnZombie('normal', rr(70, W - 70), rr(-160, -40));
+    // 开局尸群已压进画面上半区，立刻有压迫感（但留走位空间）
+    for (let i = 0; i < 7; i++)
+      this.spawnZombie(i === 8 ? 'fast' : 'normal', 56 + (i % 5) * 84 + rr(-18, 18), rr(-24, 150) - Math.floor(i / 5) * 64);
     this.syncHUD(); this.syncBuild();
   }
   gameOver() {
@@ -740,13 +884,15 @@ class GameScene extends Phaser.Scene {
       if (alive < d.cap) {
         const n = Math.min(d.batch, d.cap - alive);
         for (let i = 0; i < n; i++) {
-          // 主要从上方雾里来，后期两侧也包抄
-          const side = S.time > 150 && Math.random() < 0.22;
-          if (side) {
+          // 贴着画面边缘刷：进屏快、压迫感强；两侧/下方逐步包抄
+          const roll = Math.random();
+          if (S.time > 35 && roll < 0.28) {
             const left = Math.random() < 0.5;
-            this.spawnZombie(this.pickType(d), left ? -40 : W + 40, rr(80, 520));
+            this.spawnZombie(this.pickType(d), left ? -34 : W + 34, rr(60, 620));
+          } else if (S.time > 95 && roll < 0.36) {
+            this.spawnZombie(this.pickType(d), rr(46, W - 46), H + 34);
           } else {
-            this.spawnZombie(this.pickType(d), rr(52, W - 52), rr(-170, -50));
+            this.spawnZombie(this.pickType(d), rr(44, W - 44), rr(-74, -16));
           }
         }
       }
@@ -754,55 +900,59 @@ class GameScene extends Phaser.Scene {
     // 精英 / BOSS / 尸潮包围事件（无限循环，间隔渐短）
     S.eliteT -= dt;
     if (S.eliteT <= 0) {
-      S.eliteT = Math.max(24, 46 - S.time / 60 * 2.2);
-      this.spawnZombie('elite', rr(90, W - 90), -70);
+      S.eliteT = Math.max(20, 38 - S.time / 60 * 2.4);
+      this.spawnZombie('elite', rr(90, W - 90), -46);
       this.announce('⚠ 精英僵尸', '打死它掉宝箱 · 随机强化', '#ffd76e');
       AU.groan(0, true);
     }
     S.bossT -= dt;
     if (S.bossT <= 0 && !S.boss) {
-      S.bossT = Math.max(62, 96 - S.time / 60 * 3);
-      this.spawnZombie('boss', W / 2, -90);
+      S.bossT = Math.max(54, 84 - S.time / 60 * 3.2);
+      this.spawnZombie('boss', W / 2, -60);
       this.announce('☠ 尸王降临 ☠', '集火它！打死掉大宝箱', '#ff5147');
       AU.horn(); AU.groan(0, true);
       this.cameras.main.shake(480, 0.01);
     }
     S.surgeT -= dt;
     if (S.surgeT <= 0) {
-      S.surgeT = Math.max(38, 62 - S.time / 60 * 2.5);
-      this.announce('🌊 尸潮包围！', '四面八方都来了——走位！', '#ff8ad8');
+      S.surgeT = Math.max(32, 52 - S.time / 60 * 2.6);
+      this.announce('🌊 尸潮压境！', '一大波从雾里涌出来了——走位！', '#ff8ad8');
       AU.horn();
       const n = 12 + Math.floor(S.time / 60) * 3;
       for (let i = 0; i < n; i++) {
-        const a = i / n * Math.PI * 2;
-        const x = clamp(this.heroPos.x + Math.cos(a) * rr(300, 380), -30, W + 30);
-        const y = clamp(this.heroPos.y + Math.sin(a) * rr(330, 430), -90, H + 60);
-        this.spawnZombie(this.pickType(d), x, y);
+        const edge = Math.random();
+        if (edge < 0.62) this.spawnZombie(this.pickType(d), rr(36, W - 36), rr(-86, -24));
+        else if (edge < 0.86) this.spawnZombie(this.pickType(d), Math.random() < 0.5 ? -36 : W + 36, rr(50, 520));
+        else this.spawnZombie(this.pickType(d), rr(40, W - 40), H + 40);
       }
     }
   }
   spawnZombie(type, x, y) {
     const d = difficulty(S.time);
     const base = {
-      normal: { tex: 'zombie', h: 122, hp: 28, sp: rr(40, 52), dmg: 6, r: 29, xp: 1, fps: 7 },
-      fast:   { tex: 'fast',   h: 118, hp: 22, sp: rr(92, 112), dmg: 5, r: 27, xp: 1, fps: 12 },
-      brute:  { tex: 'brute',  h: 172, hp: 360, sp: rr(24, 30), dmg: 18, r: 46, xp: 6, fps: 5 },
-      elite:  { tex: 'brute',  h: 196, hp: 900, sp: 33, dmg: 22, r: 52, xp: 16, fps: 5.5 },
-      boss:   { tex: 'brute',  h: 268, hp: 3800, sp: 28, dmg: 30, r: 68, xp: 40, fps: 4.5 },
+      normal: { tex: 'zombie', h: 122, hp: 38, sp: rr(50, 64), dmg: 6, r: 29, xp: 1, fps: 8 },
+      fast:   { tex: 'fast',   h: 118, hp: 30, sp: rr(104, 126), dmg: 6, r: 27, xp: 1, fps: 13 },
+      brute:  { tex: 'brute',  h: 172, hp: 520, sp: rr(34, 42), dmg: 19, r: 46, xp: 7, fps: 5.5 },
+      elite:  { tex: 'brute',  h: 196, hp: 1050, sp: 40, dmg: 22, r: 52, xp: 18, fps: 6 },
+      boss:   { tex: 'brute',  h: 268, hp: 6000, sp: 34, dmg: 34, r: 68, xp: 45, fps: 5 },
     }[type];
     const hp = base.hp * d.hpMul * (type === 'boss' ? 1 + S.time / 240 : 1);
     const shadow = this.add.image(x, y + 4, 'shadow').setDisplaySize(base.h * 0.66, base.h * 0.19).setDepth(16).setAlpha(0.82);
     const img = this.add.sprite(x, y, base.tex, Math.floor(rr(0, 8))).setDepth(20 + Math.random() * 6).setOrigin(0.5, 0.94);
-    img.setDisplaySize(base.h * 0.8, base.h);
+    const hVar = base.h * rr(0.92, 1.08);
+    img.setDisplaySize(hVar * 0.8, hVar);
+    if (type === 'normal' || type === 'fast')
+      img.setTint([0xffffff, 0xe8e2d4, 0xd8e4d0, 0xe2d4c8, 0xcfd8e8][Math.floor(Math.random() * 5)]);
+    img.setAlpha(0); this.tweens.add({ targets: img, alpha: 1, duration: 420, ease: 'Quad.easeOut' });
     if (type === 'elite') img.setTint(0xffe2a8);
     if (type === 'boss') img.setTint(0xffc4b8);
     const z = { img, shadow, type, x, y, hp, hpMax: hp, sp: base.sp * d.spMul * rr(0.9, 1.1),
       dmg: base.dmg * d.dmgMul, r: base.r, xp: base.xp, h: base.h, fps: base.fps,
-      frame: rr(0, 8), atkCd: 0, flashT: 0, kx: 0, ky: 0, slowT: 0, slowMul: 1, burnT: 0, burnDps: 0,
+      frame: rr(0, 8), baseTint: img.tintTopLeft, atkCd: 0, flashT: 0, kx: 0, ky: 0, slowT: 0, slowMul: 1, burnT: 0, burnDps: 0,
       sawCd: 0, dead: false };
     if (type === 'brute' || type === 'elite') {
-      z.hpBg = this.add.rectangle(x, y - base.h - 8, 66, 7, 0x2a0f12).setDepth(48).setStrokeStyle(1, 0x000000);
-      z.hpFg = this.add.rectangle(x - 32, y - base.h - 8, 64, 5, type === 'elite' ? 0xffb43c : 0xff3b30).setOrigin(0, 0.5).setDepth(49);
+      z.hpBg = this.add.rectangle(x, y - base.h - 8, 50, 6, 0x2a0f12).setDepth(48).setStrokeStyle(1, 0x000000);
+      z.hpFg = this.add.rectangle(x - 24, y - base.h - 8, 48, 4, type === 'elite' ? 0xffb43c : 0xff3b30).setOrigin(0, 0.5).setDepth(49);
     }
     if (type === 'elite' || type === 'boss') {
       z.aura = this.add.image(x, y - base.h * 0.45, 'glow').setDisplaySize(base.h * 1.5, base.h * 1.6)
@@ -824,10 +974,10 @@ class GameScene extends Phaser.Scene {
     if (z.dead) return;
     opts = opts || {};
     const crit = opts.crit !== undefined ? opts.crit : Math.random() < mods().crit;
-    const final = dmg * (crit ? 2.2 : 1);
-    z.hp -= final; z.flashT = 0.08;
+    const final = dmg * (crit ? 1.85 : 1);
+    z.hp -= final; z.flashT = 0.08; z.squashT = 0.11;
     z.img.setTintFill(0xffffff);
-    const kb = z.type === 'boss' ? 3 : z.type === 'brute' || z.type === 'elite' ? 13 : 46;
+    const kb = z.type === 'boss' ? 1 : z.type === 'brute' || z.type === 'elite' ? 5 : 15;
     if (opts.ang !== undefined) { z.kx += Math.cos(opts.ang) * kb; z.ky += Math.sin(opts.ang) * kb * 0.7; }
     if (!opts.silentNum) this.dmgNum(z.x + rr(-15, 15), z.y - z.h * 0.82, final, crit);
     const nP = crit ? 8 : 4;
@@ -837,29 +987,30 @@ class GameScene extends Phaser.Scene {
       this.parts.push({ o: p, vx: Math.cos(a) * rr(50, 190) + rr(-65, 65), vy: rr(-150, 20), life: rr(0.3, 0.55), grav: 560 });
     }
     if (crit) { AU.crit(); if (Math.random() < 0.3) this.hitstop = Math.max(this.hitstop, 0.028); }
-    else if (!opts.noHitSound) AU.hit();
-    if (z.hpFg) z.hpFg.width = 64 * clamp(z.hp / z.hpMax, 0, 1);
+    else if (!opts.noHitSound) AU.hit((z.x / W) * 2 - 1);
+    if (z.hpFg) z.hpFg.width = 48 * clamp(z.hp / z.hpMax, 0, 1);
     if (z.hp <= 0) this.killZombie(z);
   }
   dmgNum(x, y, val, crit) {
     if (this.nums.length > 42) { const old = this.nums.shift(); old.t.destroy(); }
     const t = this.add.text(x, y, (crit ? '暴击 ' : '') + Math.round(val), {
       fontFamily: '"PingFang SC","Microsoft YaHei",sans-serif',
-      fontSize: (crit ? 27 : 18) + 'px', fontStyle: 'bold',
+      fontSize: (crit ? 25 : 16) + 'px', fontStyle: 'bold',
       color: crit ? '#ffd76e' : '#ffffff',
     }).setOrigin(0.5).setDepth(52).setShadow(0, 2, 'rgba(0,0,0,0.8)', 3);
-    if (crit) t.setStroke('#7a2d00', 5);
+    t.setStroke(crit ? '#7a2d00' : 'rgba(0,0,0,0.85)', crit ? 5 : 3);
+    if (crit) { t.setScale(1.45); this.tweens.add({ targets: t, scale: 1, duration: 150, ease: 'Back.easeOut' }); }
     this.nums.push({ t, life: 0.66, vy: -86 });
   }
   killZombie(z) {
     z.dead = true; S.kills++;
-    S.streak = S.streakT > 0 ? S.streak + 1 : 1; S.streakT = 2.8;
+    S.streak = S.streakT > 0 ? S.streak + 1 : 1; S.streakT = 1.6;
     S.bestStreak = Math.max(S.bestStreak, S.streak);
     const names = { 3: '三连杀！', 5: '五连杀！', 8: '势不可挡！', 12: '尸潮粉碎者！', 18: '夜路之王！', 25: '无双割草！', 35: '尸山血海！' };
     if (names[S.streak]) { this.announce(names[S.streak], '连杀 x' + S.streak, '#ff8a5e'); AU.streak(Math.min(S.streak, 18)); }
     AU.die((z.x / W) * 2 - 1, z.type !== 'normal' && z.type !== 'fast');
     const b = this.add.image(z.x, z.y - 4, 'blood').setDepth(3)
-      .setDisplaySize(z.h * rr(0.75, 1.0), z.h * rr(0.42, 0.6)).setRotation(rr(0, 6.28)).setAlpha(0.52).setTint(0x9a3a34);
+      .setDisplaySize(z.h * rr(0.55, 0.8), z.h * rr(0.3, 0.46)).setRotation(rr(0, 6.28)).setAlpha(0.26).setTint(0x5e201c);
     this.bloods.push({ img: b, life: 13 });
     if (this.bloods.length > 46) { const old = this.bloods.shift(); old.img.destroy(); }
     z.img.clearTint();
@@ -911,25 +1062,30 @@ class GameScene extends Phaser.Scene {
   explode(x, y, radius, dmg, col) {
     const m = mods();
     const R = radius * m.area;
-    const glow = this.add.image(x, y, 'glow').setDepth(43).setDisplaySize(R * 2.5, R * 2.5).setAlpha(0.95).setTint(col || 0xff9a2e);
-    const core = this.add.circle(x, y, R * 0.42, 0xfff2cf, 0.95).setDepth(44);
-    this.tweens.add({ targets: [glow, core], scale: 1.7, alpha: 0, duration: 300, onComplete: () => { glow.destroy(); core.destroy(); } });
-    this.ringFx(x, y, col || 0xff9a2e, R / 15);
+    const glow = this.add.image(x, y, 'glow').setDepth(43).setDisplaySize(R * 1.9, R * 1.9).setAlpha(0.8).setTint(col || 0xff9a2e);
+    const core = this.add.circle(x, y, R * 0.3, 0xfff2cf, 0.9).setDepth(44);
+    this.tweens.add({ targets: [glow, core], scale: 1.45, alpha: 0, duration: 260, onComplete: () => { glow.destroy(); core.destroy(); } });
+    const ring = this.add.circle(x, y, R * 0.55).setStrokeStyle(2.5, col || 0xff9a2e, 0.75).setDepth(45);
+    this.tweens.add({ targets: ring, scale: 1.8, alpha: 0, duration: 320, onComplete: () => ring.destroy() });
+    for (let i = 0; i < 5 && this.parts.length < 300; i++) {
+      const sm = this.add.circle(x + rr(-R * 0.3, R * 0.3), y + rr(-R * 0.25, R * 0.25), rr(7, 14), 0x2c3038, 0.4).setDepth(42);
+      this.parts.push({ o: sm, vx: rr(-26, 26), vy: rr(-58, -24), life: rr(0.5, 0.85), grav: -70 });
+    }
     for (let i = 0; i < 16 && this.parts.length < 260; i++) {
       const a = rr(0, 6.28), p = this.add.circle(x, y, rr(2.5, 6), Math.random() < 0.5 ? 0xffb43c : 0xff6a2e, 0.95).setDepth(43);
       this.parts.push({ o: p, vx: Math.cos(a) * rr(90, 330), vy: Math.sin(a) * rr(90, 330) - 60, life: rr(0.32, 0.6), grav: 420 });
     }
-    AU.boom(R > 110);
+    AU.boom(R > 104, (x / W) * 2 - 1);
     this.cameras.main.shake(130, clamp(R / 26000, 0.002, 0.007));
     for (const z of this.zombies) {
       if (z.dead) continue;
       const d = Math.sqrt(dist2(x, y, z.x, z.y - z.h * 0.4));
-      if (d < R + z.r) this.damageZombie(z, dmg * m.dmg * (1 - d / (R + z.r) * 0.45), { ang: Math.atan2(z.y - y, z.x - x) });
+      if (d < R + z.r) this.damageZombie(z, dmg * m.dmg * (1 - d / (R + z.r) * 0.55), { ang: Math.atan2(z.y - y, z.x - x) });
     }
   }
   hurtHero(dmg) {
     if (S.mode !== 'play' || S.hurtCd > 0) return;
-    S.hurtCd = 0.5;
+    S.hurtCd = 0.8;
     S.hp -= dmg * mods().armor;
     AU.hurt(); this.hurtFlash();
     this.cameras.main.shake(210, 0.0095);
@@ -943,16 +1099,17 @@ class GameScene extends Phaser.Scene {
   nearestZombie(x, y, maxD) {
     let best = null, bd = (maxD || 9999) ** 2;
     for (const z of this.zombies) {
-      if (z.dead) continue;
+      if (z.dead || z.y < -18 || z.y > H + 24 || z.x < -30 || z.x > W + 30) continue; // 只打进屏的
       const d = dist2(x, y, z.x, z.y - z.h * 0.4);
       if (d < bd) { bd = d; best = z; }
     }
     return best;
   }
-  densestPoint() { // 尸群最密处（榴弹/手雷落点）
+  densestPoint(maxD) { // 尸群最密处（榴弹/手雷落点，限射程内进屏目标）
     let best = null, bs = -1;
     for (const z of this.zombies) {
-      if (z.dead) continue;
+      if (z.dead || z.y < -10 || z.y > H + 10) continue;
+      if (maxD && dist2(this.heroPos.x, this.heroPos.y - 80, z.x, z.y) > maxD ** 2) continue;
       let s = 0;
       for (const o of this.zombies) if (!o.dead && dist2(z.x, z.y, o.x, o.y) < 120 ** 2) s++;
       if (s > bs) { bs = s; best = z; }
@@ -962,18 +1119,26 @@ class GameScene extends Phaser.Scene {
   muzzlePos() { return { x: this.heroPos.x + this.facing * 34, y: this.heroPos.y - 104 }; }
   spawnBullet(x, y, ang, speed, dmg, opts) {
     opts = opts || {};
-    const img = this.add.image(x, y, 'bullet').setDepth(38).setRotation(ang)
-      .setDisplaySize(opts.len || 40, opts.wid || 7);
+    const img = this.add.image(x, y, opts.tex || 'bullet').setDepth(38).setRotation(ang)
+      .setDisplaySize(opts.len || 38, opts.wid || 6.5);
     if (opts.tint) img.setTint(opts.tint);
-    this.bullets.push({ img, x, y, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed,
+    this.bullets.push({ img, x, y, ox: x, oy: y, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed,
       dmg, pierce: opts.pierce || 0, hit: new Set(), life: opts.life || 0.8,
       explosive: opts.explosive || 0, bounce: opts.bounce || 0, grav: opts.grav || 0,
+      range: opts.range || 0, falloff: opts.falloff || 0, trail: opts.trail || 0, trailT: 0,
       targetY: opts.targetY, kind: opts.kind || 'bullet' });
+  }
+  impactFx(x, y, ang) {
+    for (let i = 0; i < 3 && this.parts.length < 300; i++) {
+      const a = ang + rr(-0.9, 0.9);
+      const p = this.add.circle(x, y, rr(1.4, 3), Math.random() < 0.55 ? 0xffd76e : 0xc41218, 0.95).setDepth(43);
+      this.parts.push({ o: p, vx: Math.cos(a) * rr(70, 210), vy: Math.sin(a) * rr(70, 210) - 40, life: rr(0.14, 0.3), grav: 380 });
+    }
   }
   fireFx(ang, big) {
     const mp = this.muzzlePos();
     this.muzzle.setPosition(mp.x, mp.y).setRotation(ang).setVisible(true)
-      .setDisplaySize(big ? 92 : 60, big ? 92 : 60).setAlpha(1);
+      .setDisplaySize(big ? 70 : 46, big ? 70 : 46).setAlpha(0.92);
     this.heroGlow.setAlpha(0.4);
     this.heroRecoil = big ? 2.4 : 1;
     const shell = this.add.image(this.heroPos.x + 18, this.heroPos.y - 78, 'shell').setDepth(36)
@@ -989,73 +1154,73 @@ class GameScene extends Phaser.Scene {
       if (a.cd > 0) continue;
       const mp = this.muzzlePos();
       if (id === 'gun') {
-        const t = this.nearestZombie(mp.x, mp.y, 520);
+        const t = this.nearestZombie(mp.x, mp.y, evo ? 392 : 350);
         if (!t) { a.cd = 0.07; continue; }
         const base = Math.atan2(t.y - t.h * 0.45 - mp.y, t.x - mp.x);
         this.facing = t.x >= this.heroPos.x ? 1 : -1;
-        const pellets = evo ? 3 : 1 + Math.floor((lv - 1) / 2);
-        const dmg = (evo ? 32 : 19 + lv * 7) * m.dmg;
+        const pellets = evo ? 3 : (lv >= 4 ? 2 : 1);
+        const dmg = (evo ? 29 : 14 + lv * 3.8) * m.dmg;
         for (let i = 0; i < pellets; i++) {
-          const ang = base + (pellets > 1 ? (i / (pellets - 1) - 0.5) * 0.17 : rr(-0.03, 0.03));
-          this.spawnBullet(mp.x, mp.y, ang, 1050, dmg, { pierce: evo ? 2 : lv >= 5 ? 1 : 0, tint: evo ? 0xffb43c : 0xffffff });
+          const ang = base + (pellets > 1 ? (i / (pellets - 1) - 0.5) * 0.15 : rr(-0.045, 0.045));
+          this.spawnBullet(mp.x, mp.y, ang, 1080, dmg, { life: (evo ? 392 : 350) / 1080, range: evo ? 392 : 350, falloff: 0.35, pierce: evo ? 1 : lv >= 6 ? 1 : 0, tint: evo ? 0xffb43c : 0xffffff });
         }
         this.fireFx(base, evo);
-        AU.shot(evo ? 'shotgun' : 'gun');
+        AU.shot(evo ? 'shotgun' : 'gun', (t.x / W) * 2 - 1);
         if (evo && Math.random() < 0.4) this.cameras.main.shake(40, 0.0018);
-        a.cd = (evo ? 0.11 : 0.32 - lv * 0.026) / m.rate;
+        a.cd = (evo ? 0.15 : 0.37 - lv * 0.027) / m.rate;
       } else if (id === 'shotgun') {
-        const t = this.nearestZombie(mp.x, mp.y, 430);
+        const t = this.nearestZombie(mp.x, mp.y, evo ? 318 : 285);
         if (!t) { a.cd = 0.09; continue; }
         const base = Math.atan2(t.y - t.h * 0.45 - mp.y, t.x - mp.x);
         this.facing = t.x >= this.heroPos.x ? 1 : -1;
-        const pellets = (evo ? 13 : 5 + lv);
-        const dmg = (evo ? 26 : 13 + lv * 4.5) * m.dmg;
+        const pellets = (evo ? 11 : 4 + lv);
+        const dmg = (evo ? 17 : 8 + lv * 2.6) * m.dmg;
         for (let i = 0; i < pellets; i++) {
           const ang = base + (i / (pellets - 1) - 0.5) * (evo ? 0.78 : 0.58) + rr(-0.03, 0.03);
-          this.spawnBullet(mp.x, mp.y, ang, rr(820, 980), dmg, { len: 30, wid: 6, life: 0.42, tint: 0xffc9a0 });
+          this.spawnBullet(mp.x, mp.y, ang, rr(840, 990), dmg, { tex: 'pellet', len: 26, wid: 5, life: 0.31, range: 285, falloff: 0.72, tint: 0xffc9a0 });
         }
         this.fireFx(base, true);
-        AU.shot('shotgun');
+        AU.shot('shotgun', (t.x / W) * 2 - 1);
         this.cameras.main.shake(110, 0.005);
-        a.cd = (evo ? 0.85 : 1.45 - lv * 0.11) * m.cd / m.rate;
+        a.cd = (evo ? 1.05 : 1.85 - lv * 0.13) * m.cd / m.rate;
       } else if (id === 'sniper') {
-        const t = this.nearestZombie(mp.x, mp.y, 760);
+        const t = this.nearestZombie(mp.x, mp.y, 620);
         if (!t) { a.cd = 0.1; continue; }
         const base = Math.atan2(t.y - t.h * 0.45 - mp.y, t.x - mp.x);
         this.facing = t.x >= this.heroPos.x ? 1 : -1;
-        const dmg = (evo ? 340 : 95 + lv * 48) * m.dmg;
-        this.spawnBullet(mp.x, mp.y, base, 1650, dmg, { len: 74, wid: 8, pierce: 99, life: 0.62, tint: 0x9adcff });
+        const dmg = (evo ? 235 : 65 + lv * 30) * m.dmg;
+        this.spawnBullet(mp.x, mp.y, base, 1750, dmg, { tex: 'rail', len: 82, wid: 7, pierce: evo ? 8 : 2 + lv, life: 0.4, range: 700, tint: 0x9adcff, trail: 0x7df3ff });
         // 磁轨尾迹
         this.fxG.lineStyle(evo ? 5 : 3, 0x7df3ff, 0.75);
-        this.fxG.lineBetween(mp.x, mp.y, mp.x + Math.cos(base) * 760, mp.y + Math.sin(base) * 760);
+        this.fxG.lineBetween(mp.x, mp.y, mp.x + Math.cos(base) * 620, mp.y + Math.sin(base) * 620);
         this.fireFx(base, true);
-        AU.shot('sniper');
+        AU.shot('sniper', (t.x / W) * 2 - 1);
         this.cameras.main.shake(90, 0.004);
-        a.cd = (evo ? 0.72 : 1.7 - lv * 0.15) * m.cd / m.rate;
+        a.cd = (evo ? 1.05 : 2.2 - lv * 0.16) * m.cd / m.rate;
       } else if (id === 'launcher') {
-        const t = this.densestPoint();
+        const t = this.densestPoint(430);
         if (!t) { a.cd = 0.12; continue; }
         const tx = t.x + rr(-24, 24), ty = t.y - 20;
         const ang = Math.atan2(ty - mp.y, tx - mp.x);
-        const n = evo ? 4 : 1 + Math.floor(lv / 3);
+        const n = evo ? 3 : 1 + Math.floor((lv - 1) / 3);
         for (let i = 0; i < n; i++) {
           const gx = tx + rr(-70, 70), gy = ty + rr(-55, 55);
           const d = Math.sqrt(dist2(mp.x, mp.y, gx, gy));
           const sp = 620, ft = d / sp;
           this.spawnBullet(mp.x, mp.y, Math.atan2(gy - mp.y, gx - mp.x), sp,
-            (evo ? 150 : 55 + lv * 26) * m.dmg,
-            { len: 34, wid: 13, life: ft, explosive: evo ? 118 : 74 + lv * 9, tint: 0xff9a7a, kind: 'shell' });
+            (evo ? 104 : 38 + lv * 16) * m.dmg,
+            { tex: 'shellProj', len: 36, wid: 14, life: ft, explosive: evo ? 92 : 58 + lv * 6, tint: 0xff9a7a, kind: 'shell', trail: 0xffb98a });
         }
         this.fireFx(ang, true);
-        AU.shot('launcher');
-        a.cd = (evo ? 1.15 : 2.3 - lv * 0.2) * m.cd / m.rate;
+        AU.shot('launcher', (t.x / W) * 2 - 1);
+        a.cd = (evo ? 1.5 : 2.9 - lv * 0.22) * m.cd / m.rate;
       } else if (id === 'flame') {
-        const t = this.nearestZombie(this.heroPos.x, this.heroPos.y - 60, 400);
+        const t = this.nearestZombie(this.heroPos.x, this.heroPos.y - 60, evo ? 285 : 255);
         if (!t) { a.cd = 0.08; this.flameG.clear(); continue; }
         const base = Math.atan2(t.y - t.h * 0.4 - (this.heroPos.y - 92), t.x - this.heroPos.x);
         this.facing = t.x >= this.heroPos.x ? 1 : -1;
-        const range = (evo ? 330 : 215 + lv * 17) * Math.sqrt(m.area);
-        const half = evo ? 0.52 : 0.4;
+        const range = (evo ? 265 : 175 + lv * 13) * Math.sqrt(m.area);
+        const half = evo ? 0.48 : 0.37;
         const ox = this.heroPos.x + this.facing * 26, oy = this.heroPos.y - 92;
         // 火焰锥视觉
         this.flameG.clear();
@@ -1072,7 +1237,7 @@ class GameScene extends Phaser.Scene {
           const p = this.add.circle(ox + Math.cos(a) * d, oy + Math.sin(a) * d, rr(4, 10), Math.random() < 0.5 ? 0xff9a2e : 0xffd76e, 0.8).setDepth(27);
           this.parts.push({ o: p, vx: Math.cos(a) * 130, vy: Math.sin(a) * 130 - 46, life: rr(0.25, 0.45), grav: -160 });
         }
-        const dps = (evo ? 175 : 42 + lv * 24) * m.dmg;
+        const dps = (evo ? 118 : 28 + lv * 15) * m.dmg;
         for (const z of this.zombies) {
           if (z.dead) continue;
           const dx = z.x - ox, dy = (z.y - z.h * 0.4) - oy, d = Math.hypot(dx, dy);
@@ -1081,25 +1246,25 @@ class GameScene extends Phaser.Scene {
           while (da > Math.PI) da -= Math.PI * 2;
           while (da < -Math.PI) da += Math.PI * 2;
           if (Math.abs(da) < half + 0.16) {
-            z.burnT = 1.6; z.burnDps = Math.max(z.burnDps, dps * 0.45);
-            this.damageZombie(z, dps * 0.14, { ang: base, silentNum: Math.random() < 0.72, noHitSound: true });
+            z.burnT = 1.4; z.burnDps = Math.max(z.burnDps, dps * 0.3);
+            this.damageZombie(z, dps * 0.16, { ang: base, silentNum: Math.random() < 0.72, noHitSound: true });
           }
         }
-        if (Math.random() < 0.55) AU.noise(0.16, 'lowpass', 1500, 0.34);
-        a.cd = 0.14;
+        if (Math.random() < 0.6) AU.flameSnd((t.x / W) * 2 - 1);
+        a.cd = 0.16;
       } else if (id === 'lightning') {
-        let cur = this.nearestZombie(this.heroPos.x, this.heroPos.y - 60, 540);
+        let cur = this.nearestZombie(this.heroPos.x, this.heroPos.y - 60, 390);
         if (!cur) { a.cd = 0.1; continue; }
-        const chains = evo ? 11 : 3 + lv;
-        const dmg = (evo ? 165 : 46 + lv * 26) * m.dmg;
+        const chains = evo ? 8 : 2 + lv;
+        const dmg = (evo ? 108 : 34 + lv * 16) * m.dmg;
         const hitSet = new Set();
         let px = this.heroPos.x, py = this.heroPos.y - 108;
         for (let i = 0; i < chains && cur; i++) {
           this.drawLightning(px, py, cur.x, cur.y - cur.h * 0.55, evo);
           hitSet.add(cur);
-          this.damageZombie(cur, dmg * Math.pow(0.88, i), {});
+          this.damageZombie(cur, dmg * Math.pow(0.82, i), {});
           px = cur.x; py = cur.y - cur.h * 0.55;
-          let next = null, bd = 235 ** 2;
+          let next = null, bd = 175 ** 2;
           for (const z of this.zombies) {
             if (z.dead || hitSet.has(z)) continue;
             const d = dist2(px, py, z.x, z.y - z.h * 0.4);
@@ -1107,12 +1272,12 @@ class GameScene extends Phaser.Scene {
           }
           cur = next;
         }
-        AU.zap();
+        AU.zap((px / W) * 2 - 1);
         if (evo) this.cameras.main.flash(90, 200, 220, 255);
-        a.cd = (evo ? 0.85 : 1.9 - lv * 0.17) * m.cd / m.rate;
+        a.cd = (evo ? 1.1 : 2.35 - lv * 0.18) * m.cd / m.rate;
       } else if (id === 'frost') {
-        const R = (evo ? 285 : 165 + lv * 19) * Math.sqrt(m.area);
-        const dmg = (evo ? 190 : 52 + lv * 27) * m.dmg;
+        const R = (evo ? 225 : 135 + lv * 15) * Math.sqrt(m.area);
+        const dmg = (evo ? 126 : 36 + lv * 17) * m.dmg;
         const cx = this.heroPos.x, cy = this.heroPos.y - 52;
         const ring = this.add.circle(cx, cy, 18).setStrokeStyle(6, 0x9adcff, 0.95).setDepth(45).setFillStyle(0x9adcff, 0.13);
         this.tweens.add({ targets: ring, scale: R / 18, alpha: 0, duration: 460, onComplete: () => ring.destroy() });
@@ -1123,58 +1288,58 @@ class GameScene extends Phaser.Scene {
         for (const z of this.zombies) {
           if (z.dead) continue;
           if (dist2(cx, cy, z.x, z.y - z.h * 0.4) < (R + z.r) ** 2) {
-            z.slowT = evo ? 2.6 : 1.7; z.slowMul = evo ? 0.22 : 0.42;
+            z.slowT = evo ? 2.0 : 1.35; z.slowMul = evo ? 0.32 : 0.55;
             z.img.setTint(0x9adcff);
             this.damageZombie(z, dmg, { ang: Math.atan2(z.y - cy, z.x - cx) });
           }
         }
         AU.frost();
-        a.cd = (evo ? 2.4 : 4.4 - lv * 0.36) * m.cd / m.rate;
+        a.cd = (evo ? 2.9 : 5.0 - lv * 0.38) * m.cd / m.rate;
       } else if (id === 'drone') {
-        const count = evo ? 4 : 1 + Math.floor(lv / 2);
+        const count = evo ? 3 : 1 + Math.floor((lv - 1) / 2);
         while (this.droneImgs.length < count) {
           const d = this.add.image(this.heroPos.x, this.heroPos.y - 170, 'drone').setDepth(41).setDisplaySize(52, 39);
           this.droneImgs.push(d);
         }
         let fired = false;
         this.droneImgs.forEach((d, i) => {
-          const t = this.nearestZombie(d.x, d.y, 560);
+          const t = this.nearestZombie(d.x, d.y, 390);
           if (!t) return;
           const ang = Math.atan2(t.y - t.h * 0.45 - d.y, t.x - d.x);
-          this.spawnBullet(d.x, d.y + 8, ang, 980, (evo ? 44 : 15 + lv * 7) * m.dmg, { len: 32, wid: 6, tint: 0xa8ffc0 });
+          this.spawnBullet(d.x, d.y + 8, ang, 1020, (evo ? 29 : 10 + lv * 4.2) * m.dmg, { tex: 'bolt', len: 30, wid: 6, life: 0.39, range: 390, falloff: 0.3, tint: 0xa8ffc0 });
           fired = true;
         });
-        if (fired) AU.noise(0.07, 'highpass', 2100, 0.4);
-        a.cd = (evo ? 0.24 : 0.62 - lv * 0.055) / m.rate;
+        if (fired) AU.shot('drone', (this.heroPos.x / W) * 2 - 1);
+        a.cd = (evo ? 0.34 : 0.78 - lv * 0.06) / m.rate;
       } else if (id === 'grenade') {
-        const t = this.densestPoint();
+        const t = this.densestPoint(400);
         if (!t) { a.cd = 0.12; continue; }
-        const n = evo ? 5 : 1 + Math.floor(lv / 2);
+        const n = evo ? 4 : 1 + Math.floor((lv - 1) / 2);
         for (let i = 0; i < n; i++) {
           const tx = t.x + rr(-80, 80), ty = t.y + rr(-40, 40);
           const d = Math.sqrt(dist2(mp.x, mp.y, tx, ty));
           this.spawnBullet(mp.x, mp.y, Math.atan2(ty - mp.y, tx - mp.x), 560,
-            (evo ? 135 : 50 + lv * 24) * m.dmg,
-            { len: 22, wid: 15, life: d / 560, explosive: evo ? 105 : 72 + lv * 8,
-              bounce: evo ? 4 : 2 + Math.floor(lv / 2), tint: 0xffb0d8, kind: 'grenade' });
+            (evo ? 92 : 36 + lv * 15) * m.dmg,
+            { tex: 'grenadeProj', len: 24, wid: 17, life: d / 560, explosive: evo ? 86 : 56 + lv * 6, trail: 0xffb0d8,
+              bounce: evo ? 3 : 1 + Math.floor(lv / 2), tint: 0xffb0d8, kind: 'grenade' });
         }
-        AU.shot('launcher');
-        a.cd = (evo ? 1.3 : 2.5 - lv * 0.22) * m.cd / m.rate;
+        AU.shot('launcher', (t.x / W) * 2 - 1); AU.beep((t.x / W) * 2 - 1);
+        a.cd = (evo ? 1.65 : 3.0 - lv * 0.24) * m.cd / m.rate;
       }
     }
     if (!S.actives.flame) this.flameG.clear();
   }
   updateSaw(dt, lv, evo) {
     const m = mods();
-    const count = evo ? 6 : 2 + Math.floor(lv / 2) + (lv >= 6 ? 1 : 0);
+    const count = evo ? 5 : 2 + Math.floor((lv - 1) / 2);
     while (this.sawImgs.length < count) {
       const s = this.add.image(this.heroPos.x, this.heroPos.y - 50, 'saw').setDepth(39);
       this.sawImgs.push(s);
     }
     while (this.sawImgs.length > count) this.sawImgs.pop().destroy();
-    this.sawAngle += dt * (evo ? 4.6 : 3.4);
-    const R = (evo ? 128 : 92 + lv * 7) * Math.sqrt(m.area);
-    const dmg = (evo ? 120 : 34 + lv * 17) * m.dmg;
+    this.sawAngle += dt * (evo ? 4.2 : 3.1);
+    const R = (evo ? 112 : 78 + lv * 6) * Math.sqrt(m.area);
+    const dmg = (evo ? 80 : 24 + lv * 10.5) * m.dmg;
     this.sawImgs.forEach((s, i) => {
       const a = this.sawAngle + i / count * Math.PI * 2;
       s.x = this.heroPos.x + Math.cos(a) * R;
@@ -1185,8 +1350,8 @@ class GameScene extends Phaser.Scene {
       for (const z of this.zombies) {
         if (z.dead || z.sawCd > 0) continue;
         if (dist2(s.x, s.y, z.x, z.y - z.h * 0.42) < (size * 0.52 + z.r) ** 2) {
-          z.sawCd = 0.34;
-          AU.saw();
+          z.sawCd = 0.42;
+          AU.saw((z.x / W) * 2 - 1);
           this.damageZombie(z, dmg, { ang: a + Math.PI / 2 });
         }
       }
@@ -1216,7 +1381,7 @@ class GameScene extends Phaser.Scene {
     S.xp += v * mods().xpMul;
     while (S.xp >= S.xpNeed) {
       S.xp -= S.xpNeed; S.level++;
-      S.xpNeed = Math.round(4 + (S.level - 1) * 3.1 + Math.pow(S.level - 1, 1.45));
+      S.xpNeed = Math.round(5 + (S.level - 1) * 3.8 + Math.pow(S.level - 1, 1.55));
       S.pendingLevels++;
     }
     if (S.pendingLevels > 0 && S.mode === 'play') this.openUpgrade();
@@ -1233,8 +1398,8 @@ class GameScene extends Phaser.Scene {
     const passiveCount = Object.keys(S.passives).length;
     for (const id of Object.keys(ACTIVES)) {
       const a = S.actives[id];
-      if (a && a.lv < 6) pool.push({ kind: 'activeUp', id, weight: 34 });
-      else if (!a && activeCount < 6) pool.push({ kind: 'activeNew', id, weight: 30 });
+      if (a && a.lv < 6) pool.push({ kind: 'activeUp', id, weight: 44 });
+      else if (!a && activeCount < 6) pool.push({ kind: 'activeNew', id, weight: 25 });
     }
     for (const id of Object.keys(PASSIVES)) {
       const lv = pLv(id);
@@ -1246,7 +1411,7 @@ class GameScene extends Phaser.Scene {
     const evo = pool.find(p => p.kind === 'evo');
     if (evo) { picks.push(evo); pool.splice(pool.indexOf(evo), 1); }
     // 前期保底：前 4 级三选一里至少一张新武器，构筑爽点早点来
-    if (S.level <= 4 && activeCount < 4) {
+    if (S.level <= 3 && activeCount < 3) {
       const nw = pool.filter(p => p.kind === 'activeNew');
       if (nw.length) {
         const pick = nw[Math.floor(Math.random() * nw.length)];
@@ -1267,13 +1432,14 @@ class GameScene extends Phaser.Scene {
     if (c.kind === 'evo') {
       const d = ACTIVES[c.id];
       return { icon: '🌟', name: d.evoName, col: '#ffd76e', tag: '进化超武!', evo: true,
-        desc: d.name + ' 满级 + ' + PASSIVES[d.pair].name + ' → 质变进化，火力翻倍', lv: 6, max: 6 };
+        desc: d.name + ' 满级 + ' + PASSIVES[d.pair].name + ' → 质变进化，火力质变',
+        stat: WSTAT[c.id](6) + ' · 超武形态', lv: 6, max: 6 };
     }
     if (c.kind === 'activeNew' || c.kind === 'activeUp') {
       const d = ACTIVES[c.id], lv = aLv(c.id);
       return { icon: d.icon, name: d.name, col: d.col, tag: c.kind === 'activeNew' ? '新武器' : '武器强化',
         desc: d.desc(lv + 1) + (lv + 1 >= 6 ? ' · 满级后配「' + PASSIVES[d.pair].name + '」进化' : ''),
-        lv, max: 6 };
+        stat: WSTAT[c.id](Math.min(6, lv + 1)), lv, max: 6 };
     }
     const d = PASSIVES[c.id], lv = pLv(c.id);
     const pairFor = Object.keys(ACTIVES).filter(id => ACTIVES[id].pair === c.id && S.actives[id] && !S.actives[id].evo)
@@ -1288,7 +1454,17 @@ class GameScene extends Phaser.Scene {
     this.ringFx(this.heroPos.x, this.heroPos.y - 52, 0x2fd8ff, 7);
     this.renderChoices();
     $('upgrade').style.display = 'flex';
-    if (DEMO && DEMO !== 'hold') setTimeout(() => { if (S.mode === 'upgrade') this.pickChoice(0); }, 650);
+    if (DEMO && DEMO !== 'hold') setTimeout(() => { if (S.mode === 'upgrade') this.pickChoice(this.demoPick()); }, 650);
+  }
+  demoPick() {
+    const pri = { shotgun: 9, flame: 9, lightning: 8, launcher: 8, grenade: 7, saw: 7, frost: 6, gun: 6, drone: 4, sniper: 3 };
+    let best = 0, bs = -1;
+    this.currentChoices.forEach((c, i) => {
+      let sc = c.kind === 'evo' ? 100 : c.kind === 'heal' ? (S.hp < S.hpMax * 0.45 ? 60 : 1)
+        : (pri[c.id] || 5) + (c.kind === 'activeUp' ? 2.5 : 0);
+      if (sc > bs) { bs = sc; best = i; }
+    });
+    return best;
   }
   renderChoices() {
     this.currentChoices = this.buildChoices();
@@ -1308,7 +1484,8 @@ class GameScene extends Phaser.Scene {
       }
       btn.innerHTML = '<div class="ico">' + v.icon + '</div><div class="body">' +
         '<div class="name">' + v.name + '<span class="tag' + (v.evo ? ' evo' : '') + '">' + v.tag + '</span></div>' +
-        '<div class="desc">' + v.desc + '</div>' + pips + '</div>';
+        '<div class="desc">' + v.desc + '</div>' +
+        (v.stat ? '<div class="statChip">' + v.stat + '</div>' : '') + pips + '</div>';
       btn.addEventListener('click', () => { AU.unlock(); this.pickChoice(i); });
       box.appendChild(btn);
     });
@@ -1331,22 +1508,22 @@ class GameScene extends Phaser.Scene {
       this.ringFx(this.heroPos.x, this.heroPos.y - 52, 0xffd76e, 11);
     } else if (c.kind === 'activeNew') {
       S.actives[c.id] = { lv: 1, evo: false, cd: 0.2 };
-      this.announce(ACTIVES[c.id].icon + ' ' + ACTIVES[c.id].name, '新武器加入构筑', ACTIVES[c.id].col);
+      this.announce(ACTIVES[c.id].icon + ' ' + ACTIVES[c.id].name, '新武器加入构筑', ACTIVES[c.id].col, true);
       AU.chest();
     } else if (c.kind === 'activeUp') {
       S.actives[c.id].lv++;
-      this.announce(ACTIVES[c.id].icon + ' ' + ACTIVES[c.id].name + ' Lv.' + S.actives[c.id].lv,
-        S.actives[c.id].lv >= 6 ? '已满级 · 配「' + PASSIVES[ACTIVES[c.id].pair].name + '」可进化' : '', ACTIVES[c.id].col);
+      if (S.actives[c.id].lv >= 6)
+        this.announce(ACTIVES[c.id].name + ' 已满级', '配「' + PASSIVES[ACTIVES[c.id].pair].name + '」可进化', ACTIVES[c.id].col, true);
       AU.chest();
     } else {
       S.passives[c.id] = pLv(c.id) + 1;
-      if (c.id === 'vitality') { S.hpMax += 25; S.hp = Math.min(S.hpMax, S.hp + 25); }
-      this.announce(PASSIVES[c.id].icon + ' ' + PASSIVES[c.id].name + ' Lv.' + S.passives[c.id], PASSIVES[c.id].desc, PASSIVES[c.id].col);
+      if (c.id === 'vitality') { S.hpMax += 20; S.hp = Math.min(S.hpMax, S.hp + 20); }
+      this.announce(PASSIVES[c.id].icon + ' ' + PASSIVES[c.id].name + ' Lv.' + S.passives[c.id], PASSIVES[c.id].desc, PASSIVES[c.id].col, true);
       AU.chest();
     }
     S.pendingLevels = Math.max(0, S.pendingLevels - 1);
     this.syncBuild(); this.syncHUD();
-    if (S.pendingLevels > 0) { this.renderChoices(); if (DEMO && DEMO !== 'hold') setTimeout(() => { if (S.mode === 'upgrade') this.pickChoice(0); }, 650); }
+    if (S.pendingLevels > 0) { this.renderChoices(); if (DEMO && DEMO !== 'hold') setTimeout(() => { if (S.mode === 'upgrade') this.pickChoice(this.demoPick()); }, 650); }
     else { $('upgrade').style.display = 'none'; S.mode = 'play'; }
   }
   openChest(big) {
@@ -1361,7 +1538,7 @@ class GameScene extends Phaser.Scene {
       if (c.kind === 'evo') { S.actives[c.id].evo = true; got.push(ACTIVES[c.id].evoName); AU.evolve(); }
       else if (c.kind === 'activeNew') { S.actives[c.id] = { lv: 1, evo: false, cd: 0.2 }; got.push(ACTIVES[c.id].icon + ACTIVES[c.id].name); }
       else if (c.kind === 'activeUp') { S.actives[c.id].lv++; got.push(ACTIVES[c.id].icon + ACTIVES[c.id].name + 'Lv.' + S.actives[c.id].lv); }
-      else { S.passives[c.id] = pLv(c.id) + 1; if (c.id === 'vitality') { S.hpMax += 25; S.hp += 25; } got.push(PASSIVES[c.id].icon + PASSIVES[c.id].name); }
+      else { S.passives[c.id] = pLv(c.id) + 1; if (c.id === 'vitality') { S.hpMax += 20; S.hp += 20; } got.push(PASSIVES[c.id].icon + PASSIVES[c.id].name); }
     }
     this.announce('🎁 宝箱开启！', got.join('　'), '#ffd76e');
     this.ringFx(this.heroPos.x, this.heroPos.y - 52, 0xffb43c, 9);
@@ -1377,6 +1554,17 @@ class GameScene extends Phaser.Scene {
     for (const b of this.bgs) {
       b.y += scroll * dt;
       if (b.y > H * 1.5) b.y -= H * 2;
+    }
+    for (const e of this.embers) {
+      e.ph += dt * 2.2;
+      e.o.x += (e.vx + Math.sin(e.ph) * 9) * dt; e.o.y += e.vy * dt;
+      e.o.setAlpha(0.3 + Math.sin(e.ph * 1.7) * 0.22);
+      if (e.o.y > H + 8) { e.o.y = -8; e.o.x = rr(0, W); }
+      if (e.o.x < -8) e.o.x = W + 8; if (e.o.x > W + 8) e.o.x = -8;
+    }
+    for (const lp of this.lightPools) {
+      lp.y += scroll * dt;
+      if (lp.y > H + 110) lp.y -= H + 220;
     }
     for (const f of this.fogs) {
       f.o.x += f.vx * dt; f.o.y += f.vy * dt;
@@ -1421,7 +1609,7 @@ class GameScene extends Phaser.Scene {
     }
 
     S.time += dt; S.hurtCd -= dt; S.streakT -= dt;
-    S.hp = Math.min(S.hpMax, S.hp + dt * (0.35 + pLv('vitality') * 0.22));
+    S.hp = Math.min(S.hpMax, S.hp + dt * (0.25 + pLv('vitality') * 0.18));
     if (S.streakT <= 0) S.streak = 0;
     if ((this._hudT = (this._hudT || 0) + dt) > 0.12) { this._hudT = 0; this.syncHUD(); }
 
@@ -1480,6 +1668,11 @@ class GameScene extends Phaser.Scene {
     for (let i = this.bullets.length - 1; i >= 0; i--) {
       const b = this.bullets[i];
       b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
+      if (b.trail && (b.trailT -= dt) <= 0 && this.parts.length < 300) {
+        b.trailT = 0.028;
+        const tp = this.add.circle(b.x, b.y, rr(2.2, 4.6), b.trail, 0.55).setDepth(37);
+        this.parts.push({ o: tp, vx: rr(-16, 16), vy: rr(-10, 26), life: rr(0.22, 0.4), grav: -30 });
+      }
       if (b.kind === 'shell' || b.kind === 'grenade') {
         const s = 1 + Math.sin(clamp(1 - b.life / 0.9, 0, 1) * Math.PI) * 0.55;
         b.img.setDisplaySize(30 * s, 12 * s);
@@ -1506,7 +1699,13 @@ class GameScene extends Phaser.Scene {
           const dx = b.x - z.x, dy = b.y - (z.y - z.h * 0.46);
           if (dx * dx + dy * dy < (z.r + 9) ** 2 && Math.abs(dy) < z.h * 0.56) {
             b.hit.add(z);
-            this.damageZombie(z, b.dmg, { ang: Math.atan2(b.vy, b.vx) });
+            let bdmg = b.dmg;
+            if (b.falloff && b.range) {
+              const trav = Math.hypot(b.x - b.ox, b.y - b.oy);
+              bdmg *= 1 - b.falloff * clamp(trav / b.range, 0, 1);
+            }
+            this.impactFx(b.x, b.y, Math.atan2(b.vy, b.vx));
+            this.damageZombie(z, bdmg, { ang: Math.atan2(b.vy, b.vx) });
             if (b.pierce > 0) b.pierce--; else { consumed = true; break; }
           }
         }
@@ -1530,9 +1729,9 @@ class GameScene extends Phaser.Scene {
           this.parts.push({ o: p, vx: rr(-24, 24), vy: rr(-95, -45), life: rr(0.3, 0.5), grav: -120 });
         }
         if (z.hp <= 0) { this.killZombie(z); continue; }
-        if (z.hpFg) z.hpFg.width = 64 * clamp(z.hp / z.hpMax, 0, 1);
+        if (z.hpFg) z.hpFg.width = 48 * clamp(z.hp / z.hpMax, 0, 1);
       }
-      if (z.slowT > 0) { z.slowT -= dt; if (z.slowT <= 0) { z.slowMul = 1; z.img.clearTint(); if (z.type === 'elite') z.img.setTint(0xffe2a8); if (z.type === 'boss') z.img.setTint(0xffc4b8); } }
+      if (z.slowT > 0) { z.slowT -= dt; if (z.slowT <= 0) { z.slowMul = 1; z.img.setTint(z.baseTint); if (z.type === 'elite') z.img.setTint(0xffe2a8); if (z.type === 'boss') z.img.setTint(0xffc4b8); } }
       z.sawCd -= dt;
       const tx = this.heroPos.x, ty = this.heroPos.y - 26;
       const dx = tx - z.x, dy = ty - z.y;
@@ -1544,7 +1743,7 @@ class GameScene extends Phaser.Scene {
         const ox = z.x - o.x, oy = z.y - o.y;
         if (Math.abs(ox) > 90 || Math.abs(oy) > 90) continue;
         const od = Math.hypot(ox, oy);
-        if (od > 0.1 && od < z.r + o.r) { sx += ox / od * 30; sy += oy / od * 30; }
+        if (od > 0.1 && od < z.r + o.r) { sx += ox / od * 17; sy += oy / od * 17; }
       }
       z.kx *= Math.pow(0.0016, dt); z.ky *= Math.pow(0.0016, dt);
       const sp = z.sp * z.slowMul;
@@ -1556,7 +1755,7 @@ class GameScene extends Phaser.Scene {
         z.x += (sx + z.kx) * dt; z.y += (sy + z.ky) * dt;
         z.atkCd -= dt;
         if (z.atkCd <= 0) {
-          z.atkCd = 0.78;
+          z.atkCd = 0.72;
           this.hurtHero(z.dmg);
           // 扑咬前冲动画
           this.tweens.add({ targets: z.img, scaleX: z.img.scaleX * 1.09, scaleY: z.img.scaleY * 1.09, duration: 110, yoyo: true });
@@ -1564,6 +1763,7 @@ class GameScene extends Phaser.Scene {
         }
       }
       z.x = clamp(z.x, -46, W + 46);
+      if (z.squashT > 0) { z.squashT -= dt; z.img.setScale(z.img.scaleX, (z.h / 320) * (1 - 0.07 * clamp(z.squashT / 0.11, 0, 1))); }
       this.animateZombie(z, dt, z.slowMul);
       z.img.setPosition(z.x, z.y);
       z.img.setFlipX(dx < -8);
@@ -1572,12 +1772,12 @@ class GameScene extends Phaser.Scene {
       if (z.aura) { z.aura.setPosition(z.x, z.y - z.h * 0.45); z.aura.setAlpha(0.26 + Math.sin(time * 0.006) * 0.1); }
       if (z.hpBg) {
         z.hpBg.setPosition(z.x, z.y - z.h - 8);
-        z.hpFg.setPosition(z.x - 32, z.y - z.h - 8);
+        z.hpFg.setPosition(z.x - 24, z.y - z.h - 8);
       }
       if (z.flashT > 0) {
         z.flashT -= dt;
         if (z.flashT <= 0) {
-          z.img.clearTint();
+          z.img.setTint(z.baseTint);
           if (z.slowT > 0) z.img.setTint(0x9adcff);
           else if (z.type === 'elite') z.img.setTint(0xffe2a8);
           else if (z.type === 'boss') z.img.setTint(0xffc4b8);
@@ -1625,24 +1825,31 @@ class GameScene extends Phaser.Scene {
   }
   demoAI(dt) {
     this.demoT += dt;
-    let tx = W / 2 + Math.sin(this.demoT * 0.5) * 112, ty = 648 + Math.cos(this.demoT * 0.34) * 42;
-    let nearest = null, nd = 1e9;
-    for (const z of this.zombies) {
-      if (z.dead) continue;
-      const d = Math.hypot(z.x - this.heroPos.x, z.y - this.heroPos.y);
-      if (d < nd) { nd = d; nearest = z; }
+    // 找空档：16 个候选点打分（离僵尸越远越好 + 偏好中下区域）
+    let bx = W / 2, by = 652, bs = -1e9, nd = 1e9;
+    for (const z of this.zombies) if (!z.dead)
+      nd = Math.min(nd, Math.hypot(z.x - this.heroPos.x, z.y - this.heroPos.y));
+    for (let i = 0; i < 16; i++) {
+      const a = i / 16 * Math.PI * 2;
+      const cx = clamp(this.heroPos.x + Math.cos(a) * 195, 54, W - 54);
+      const cy = clamp(this.heroPos.y + Math.sin(a) * 175, 410, H - 64);
+      let md = 1e9, crowd = 0;
+      for (const z of this.zombies) {
+        if (z.dead) continue;
+        const d = Math.hypot(z.x - cx, z.y - cy);
+        md = Math.min(md, d);
+        if (d < 190) crowd += (190 - d) / 190;
+      }
+      const sc = Math.min(md, 330) - crowd * 55 - Math.abs(cx - W / 2) * 0.22 - Math.abs(cy - 648) * 0.3;
+      if (sc > bs) { bs = sc; bx = cx; by = cy; }
     }
-    if (nearest && nd < 275) {
-      tx = this.heroPos.x + (this.heroPos.x - nearest.x) / nd * 230 + (W / 2 - this.heroPos.x) * 0.35;
-      ty = this.heroPos.y + (this.heroPos.y - nearest.y) / nd * 150 + 55;
-    }
-    // 捡宝箱/宝石
+    let tx = bx, ty = by;
     let gBest = null, gd = 1e9;
     for (const g of this.gems) {
       const d = dist2(this.heroPos.x, this.heroPos.y, g.x, g.y);
       if (d < gd) { gd = d; gBest = g; }
     }
-    if (gBest && (gBest.chest || nd > 260)) { tx = gBest.x; ty = gBest.y + 42; }
+    if (gBest && nd > 265) { tx = gBest.x; ty = gBest.y + 42; }
     this.heroTarget.x = clamp(tx, 52, W - 52);
     this.heroTarget.y = clamp(ty, 400, H - 62);
   }
