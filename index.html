@@ -25,24 +25,25 @@ let audioOn=true;
 function play(n){if(!audioOn)return;const p=POOL[n];if(!p)return;for(let j=0;j<p.els.length;j++){const a=p.els[(p.i+j)%p.els.length];if(a.paused||a.ended){p.i=(p.i+j+1)%p.els.length;a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});return;}}}
 /* 零件:ex/ey 炸开位置,ax/ay 装回位置,rot 炸开旋转,drag 需手拖 */
 const PARTS=[
- {id:'flange',name:'法兰圈',     ex:378,ey:628,ax:302,ay:656,rot:0,   rad:58,tx:0,ty:-52, hint:'把法兰圈拖到排污口上'},
- {id:'bowl',  name:'便池·存水弯',ex:208,ey:560,ax:218,ay:512,rot:0,   rad:100,tx:-96,ty:-20,hint:'把便池拖到法兰圈上'},
- {id:'tank',  name:'水箱',       ex:94, ey:292,ax:338,ay:262,rot:-.14,rad:72,tx:0,ty:-112, hint:'把水箱拖到便池后面'},
- {id:'fill',  name:'进水阀·浮筒',ex:62, ey:492,ax:300,ay:268,rot:.18, rad:58,tx:30,ty:-96, hint:'把进水阀拖进水箱左边'},
- {id:'flushv',name:'排水阀',     ex:392,ey:452,ax:368,ay:282,rot:.1,  rad:62,tx:-6,ty:-100,hint:'把排水阀拖进水箱右边'},
- {id:'seat',  name:'座圈',       ex:122,ey:660,ax:212,ay:372,rot:-.16,rad:88,tx:-24,ty:-56, hint:'把座圈拖到便池上'},
- {id:'cover', name:'马桶盖',     ex:212,ey:248,ax:266,ay:278,rot:-.42,rad:78,tx:-88,ty:-16, hint:'把马桶盖立起来装上'},
- {id:'lid',   name:'水箱盖·按钮',ex:338,ey:200,ax:338,ay:168,rot:.12, rad:72,tx:0,ty:50,  hint:'最后盖上水箱盖'},
+ {id:'flange',name:'法兰圈',     ex:378,ey:628,ax:302,ay:656,rot:0,   rad:58,tx:0,ty:-52, sx:108,sy:652,ss:1.35,hint:'把法兰圈拖到排污口上'},
+ {id:'bowl',  name:'便池·存水弯',ex:208,ey:560,ax:218,ay:512,rot:0,   rad:100,tx:-96,ty:-20,sx:104,sy:492,ss:0.62,hint:'把便池拖到法兰圈上'},
+ {id:'tank',  name:'水箱',       ex:94, ey:292,ax:338,ay:262,rot:-.14,rad:72,tx:0,ty:-112, sx:108,sy:452,ss:0.95,hint:'把水箱拖到便池后面'},
+ {id:'fill',  name:'进水阀·浮筒',ex:62, ey:492,ax:300,ay:268,rot:.18, rad:58,tx:30,ty:-96, sx:102,sy:560,ss:1.15,hint:'把进水阀拖进水箱左边'},
+ {id:'flushv',name:'排水阀',     ex:392,ey:452,ax:368,ay:282,rot:.1,  rad:62,tx:-6,ty:-100,sx:102,sy:560,ss:1.15,hint:'把排水阀拖进水箱右边'},
+ {id:'seat',  name:'座圈',       ex:122,ey:660,ax:212,ay:372,rot:-.16,rad:88,tx:-24,ty:-56, sx:142,sy:652,ss:0.88,hint:'把座圈拖到便池上'},
+ {id:'cover', name:'马桶盖',     ex:212,ey:248,ax:266,ay:278,rot:-.42,rad:78,tx:-88,ty:-16, sx:100,sy:478,ss:0.92,hint:'把马桶盖立起来装上'},
+ {id:'lid',   name:'水箱盖·按钮',ex:338,ey:200,ax:338,ay:168,rot:.12, rad:72,tx:0,ty:50,  sx:132,sy:640,ss:1.05,hint:'最后盖上水箱盖'},
 ];
 const P={};PARTS.forEach(p=>{P[p.id]=p;p.x=p.ax;p.y=p.ay;p.r=0;p.locked=false;p.ret=null;p.wig=0;p.bob=Math.random()*6.28;});
 let stage='boom',stageT=0,boomPlayed=false,time=0,currentIdx=0,hinting=false;
-let dragPart=null,dragDX=0,dragDY=0,quizMsg='',quizT=0,wrongBtn=-1,choice='',flushT=0,particles=[],flowDots=[];
+let dragPart=null,dragDX=0,dragDY=0,dragMoved=0,selected=false,nearTarget=false,quizMsg='',quizT=0,wrongBtn=-1,choice='',flushT=0,particles=[],flowDots=[];
 let subtitle='马桶炸开了！',sub2='里面到底有啥？';
 function setSub(a,b){subtitle=a;sub2=b||'';}
 function burst(x,y,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(0.3+Math.random()*0.7)*(sp||160);particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,life:.7+Math.random()*.6,t:0,c:cols[i%cols.length],r:3+Math.random()*5});}}
 function cur(){return PARTS[currentIdx];}
 function reset(){stage='boom';stageT=0;currentIdx=0;hinting=false;dragPart=null;choice='';quizMsg='';flushT=0;particles=[];flowDots=[];
  PARTS.forEach(p=>{p.x=p.ax;p.y=p.ay;p.r=0;p.locked=false;p.ret=null;p.wig=0;});setSub('马桶炸开了！','里面到底有啥？');}
+function placeCurrent(){const c=cur();if(!c)return;c.x=c.sx;c.y=c.sy;c.r=0;c.ret=null;selected=false;nearTarget=false;}
 function nextHint(){const c=cur();if(c)setSub('第'+(currentIdx+1)+'/8 件：'+c.name,c.hint);}
 function update(dt){
  time+=dt;stageT+=dt;
@@ -56,7 +57,7 @@ function update(dt){
  if(stage==='boom'){
    const e=ease(clamp(stageT/0.75,0,1));
    PARTS.forEach(p=>{p.x=lerp(p.ax,p.ex,e);p.y=lerp(p.ay,p.ey,e)-Math.sin(e*Math.PI)*26;p.r=p.rot*e;});
-   if(stageT>0.95){stage='assemble';stageT=0;setSub('轮到你了！','一件一件拖回去装');setTimeout(nextHint,900);}
+   if(stageT>0.95){stage='assemble';stageT=0;placeCurrent();nextHint();}
  }else if(stage==='quizOK'){
    if(stageT>1.9){stage='flush';stageT=0;flushT=0;play('flush');setSub('冲水！','虹吸把水吸走啦');}
  }else if(stage==='flush'){
@@ -114,12 +115,12 @@ function drawBowl(x,y,rot){
 }
 function drawTrapLabels(alpha){
  ctx.save();ctx.globalAlpha=alpha;
- tag(138,540,'上升路',1);tag(282,458,'堰顶',1);tag(362,585,'下降路',1);tag(132,620,'水封',1);
+ tag(122,528,'上升路',1);tag(282,458,'堰顶',1);tag(376,536,'下降路',1);tag(104,580,'水封',1);
  ctx.strokeStyle=INK;ctx.lineWidth=3;
  ctx.beginPath();ctx.moveTo(170,540);ctx.lineTo(252,548);ctx.stroke();
  ctx.beginPath();ctx.moveTo(282,476);ctx.lineTo(282,492);ctx.stroke();
- ctx.beginPath();ctx.moveTo(336,585);ctx.lineTo(308,592);ctx.stroke();
- ctx.beginPath();ctx.moveTo(164,614);ctx.lineTo(212,584);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(344,540);ctx.lineTo(310,560);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(136,576);ctx.lineTo(212,584);ctx.stroke();
  ctx.restore();
 }
 function drawTank(x,y,rot){
@@ -174,13 +175,7 @@ function drawFlange(x,y,rot,hi){
  ctx.beginPath();ctx.ellipse(0,0,24,11,0,0,6.29);shape('#8a5a1e',3);
  ctx.restore();
 }
-function drawPart(p){
- const isCur=stage==='assemble'&&cur()===p&&!p.locked;
- const bob=stage==='assemble'&&!p.locked&&dragPart!==p&&!p.ret?Math.sin(time*2.4+p.bob)*4:0;
- const wig=p.wig>0?Math.sin(time*45)*6*p.wig:0;
- const x=p.x+wig,y=p.y+bob;
- if(isCur){ctx.save();ctx.strokeStyle='#ff6b6b';ctx.lineWidth=5;ctx.setLineDash([10,8]);
-   ctx.beginPath();ctx.arc(x,y,p.rad*0.82+Math.sin(time*5)*4,0,6.29);ctx.stroke();ctx.restore();}
+function drawShape(p,x,y,isCur){
  if(p.id==='bowl')drawBowl(x,y,p.r);
  else if(p.id==='tank')drawTank(x,y,p.r);
  else if(p.id==='fill')drawFill(x,y,p.r);
@@ -189,19 +184,31 @@ function drawPart(p){
  else if(p.id==='seat')drawSeat(x,y,p.r);
  else if(p.id==='cover')drawCover(x,y,p.r);
  else if(p.id==='flange')drawFlange(x,y,p.r,isCur);
- if(!p.locked&&stage!=='boom')tag(x+(p.tx||0),y+(p.ty||-86),p.name,1,isCur?'#ffd93b':'#fff7d6');
+}
+function drawPart(p){
+ const isCur=stage==='assemble'&&cur()===p&&!p.locked;
+ const bob=isCur&&dragPart!==p?Math.sin(time*2.4+p.bob)*3:0;
+ const x=p.x,y=p.y+bob;
+ const sc=isCur?(dragPart===p?p.ss*1.08:p.ss):1;
+ if(isCur){ctx.save();
+   ctx.fillStyle='rgba(255,217,59,0.35)';ctx.beginPath();ctx.arc(x,y,p.rad*sc*0.95+Math.sin(time*5)*4,0,6.29);ctx.fill();
+   ctx.strokeStyle=selected?'#2aa79c':'#ff6b6b';ctx.lineWidth=6;ctx.setLineDash([12,8]);
+   ctx.beginPath();ctx.arc(x,y,p.rad*sc*0.95+Math.sin(time*5)*4,0,6.29);ctx.stroke();ctx.restore();}
+ ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);ctx.translate(-x,-y);drawShape(p,x,y,isCur);ctx.restore();
+ if(isCur)tag(clamp(x,86,364),clamp(y-p.rad*sc-26,176,700),'👆 '+p.name,1,'#ffd93b');
 }
 function drawGhost(p){
+ const near=nearTarget||hinting||selected;
  ctx.save();
- ctx.globalAlpha=hinting?0.95:0.35;ctx.setLineDash([8,7]);ctx.lineWidth=hinting?6:4;
- ctx.strokeStyle=hinting?'#ff6b6b':INK;
- ctx.beginPath();ctx.arc(p.ax,p.ay,(p.rad*0.8)+(hinting?Math.sin(time*6)*5:0),0,6.29);ctx.stroke();
- ctx.setLineDash([]);
- if(hinting){
-   ctx.strokeStyle='#ff6b6b';ctx.lineWidth=5;ctx.setLineDash([4,10]);
-   ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.ax,p.ay);ctx.stroke();ctx.setLineDash([]);
-   tag(p.ax,p.ay-p.rad*0.8-24,'装这里！',1,'#ffd93b');
- }
+ ctx.globalAlpha=near?0.55:0.32;
+ const keepR=p.r;p.r=0;drawShape(p,p.ax,p.ay,false);p.r=keepR;
+ ctx.globalAlpha=1;ctx.setLineDash([10,8]);ctx.lineWidth=near?7:5;
+ ctx.strokeStyle=near?'#2aa79c':'#ff6b6b';
+ ctx.beginPath();ctx.arc(p.ax,p.ay,p.rad*0.92+Math.sin(time*6)*5,0,6.29);ctx.stroke();ctx.setLineDash([]);
+ /* 引导箭头:从当前零件指向目标 */
+ ctx.strokeStyle='rgba(255,107,107,0.75)';ctx.lineWidth=5;ctx.setLineDash([2,12]);ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.ax,p.ay);ctx.stroke();ctx.setLineDash([]);
+ tag(clamp(p.ax,80,370),clamp(p.ay-p.rad-30,178,690),near?'松手就装上！':'装这里',1,near?'#7bd88a':'#ffd93b');
  ctx.restore();
 }
 const BTNS={
@@ -223,10 +230,11 @@ function draw(){
  drawBG();
  /* 已锁定的按层级画在下面,未装的浮在上面,正在拖的最上 */
  const LAYER=['flange','bowl','tank','fill','flushv','seat','cover','lid'];
+ if(stage==='assemble'){ctx.save();ctx.globalAlpha=0.10;const L0=['flange','bowl','tank','fill','flushv','seat','cover','lid'];L0.forEach(id=>{const q=P[id];if(!q.locked)drawShape(q,q.ax,q.ay,false);});ctx.restore();}
+ if(stage==='assemble'&&cur())drawGhost(cur()); /* 目标轮廓先画,已装零件不盖它 */
  LAYER.filter(id=>P[id].locked).forEach(id=>drawPart(P[id]));
- LAYER.filter(id=>!P[id].locked&&dragPart!==P[id]).forEach(id=>drawPart(P[id]));
- if(dragPart)drawPart(dragPart);
- if(stage==='assemble'&&cur())drawGhost(cur()); /* 提示层在最上,不被零件盖住 */
+ if(stage==='boom')LAYER.forEach(id=>drawPart(P[id]));
+ else if(stage==='assemble'&&cur())drawPart(cur()); /* 一次只给一件,不堆屏 */
  if(stage==='quiz'||stage==='quizOK'||stage==='flush')drawTrapLabels(stage==='flush'?0.95:1);
  particles.forEach(q=>{ctx.globalAlpha=1-q.t/q.life;ctx.fillStyle=q.c;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,6.29);ctx.fill();ctx.globalAlpha=1;});
  /* 顶部进度 */
@@ -237,19 +245,22 @@ function draw(){
  ctx.fillText('装回进度 '+done+'/'+PARTS.length,225,42);
  /* 大字幕 */
  ctx.textAlign='center';
- ctx.font='bold 46px sans-serif';
+ const big=stage!=='assemble';
+ let fs=big?46:38;ctx.font='bold '+fs+'px sans-serif';
+ while(ctx.measureText(subtitle).width>416&&fs>26){fs-=2;ctx.font='bold '+fs+'px sans-serif';}
  ctx.lineWidth=10;ctx.strokeStyle=INK;ctx.strokeText(subtitle,225,96);
  ctx.fillStyle='#ffd93b';ctx.fillText(subtitle,225,96);
- if(sub2){ctx.font='bold 30px sans-serif';ctx.lineWidth=8;ctx.strokeText(sub2,225,140);ctx.fillStyle='#fff';ctx.fillText(sub2,225,140);}
+ if(sub2){ctx.font='bold '+(big?30:26)+'px sans-serif';ctx.lineWidth=8;ctx.strokeText(sub2,225,138);ctx.fillStyle='#fff';ctx.fillText(sub2,225,138);}
  if(stage==='assemble'){
    rr(35,712,380,56,28);shape(hinting?'#ff6b6b':'rgba(23,58,94,0.88)',4);
    ctx.fillStyle='#fff';ctx.font='bold 24px sans-serif';ctx.textBaseline='middle';
-   ctx.fillText(hinting?'👆 松开提示消失':'👆 拖红圈零件 · 按住空白看提示',225,741);
+   ctx.fillText(selected?'👆 再点发光的轮廓就装上':'👆 拖零件到发光轮廓 · 也可点选',225,741);
  }
  if(stage==='quiz'){
-   rr(24,162,402,88,22);shape('rgba(255,255,255,0.95)',5);
-   ctx.fillStyle=INK;ctx.font='bold 27px sans-serif';ctx.textBaseline='middle';
-   ctx.fillText('猜一猜：存水弯里为啥留一弯水？',225,206);
+   rr(34,158,382,96,22);shape('rgba(255,255,255,0.95)',5);
+   ctx.fillStyle=INK;ctx.font='bold 28px sans-serif';ctx.textBaseline='middle';
+   ctx.fillText('猜一猜：存水弯里',225,190);
+   ctx.fillText('为啥留一弯水？',225,226);
    drawBtn(BTNS.quizA,'#4ecdc4',wrongBtn===0);drawBtn(BTNS.quizB,'#ff8fab',wrongBtn===1);
  }
  if(stage==='end'){
@@ -267,10 +278,11 @@ function toGame(e){const r=canvas.getBoundingClientRect();
  return{x:((e.clientX-r.left)/r.width*canvas.width-ox)/scale,y:((e.clientY-r.top)/r.height*canvas.height-oy)/scale};}
 function inBtn(q,b){return q.x>=b.x&&q.x<=b.x+b.w&&q.y>=b.y&&q.y<=b.y+b.h;}
 function hitPart(q,p){
- if(p.id==='seat')return Math.pow((q.x-p.x)/118,2)+Math.pow((q.y-p.y)/46,2)<1;
- if(p.id==='cover')return Math.pow((q.x-p.x)/46,2)+Math.pow((q.y-p.y)/118,2)<1;
- if(p.id==='flange')return Math.pow((q.x-p.x)/58,2)+Math.pow((q.y-p.y)/38,2)<1;
- return Math.hypot(q.x-p.x,q.y-p.y)<p.rad;
+ const sc=p.ss||1;
+ if(p.id==='seat')return Math.pow((q.x-p.x)/(125*sc),2)+Math.pow((q.y-p.y)/(62*sc),2)<1;
+ if(p.id==='cover')return Math.pow((q.x-p.x)/(62*sc),2)+Math.pow((q.y-p.y)/(125*sc),2)<1;
+ if(p.id==='flange')return Math.pow((q.x-p.x)/(78*sc),2)+Math.pow((q.y-p.y)/(56*sc),2)<1;
+ return Math.hypot(q.x-p.x,q.y-p.y)<p.rad*sc+34;
 }
 canvas.addEventListener('pointerdown',e=>{
  const q=toGame(e);
@@ -278,11 +290,9 @@ canvas.addEventListener('pointerdown',e=>{
  if(!boomPlayed){boomPlayed=true;play('boom');burst(225,420,42,['#ffd93b','#57c8ff','#ff8fab','#ffffff'],260);}
  if(stage==='assemble'){
    const c=cur();
-   /* 先判当前零件(它可能压在别的零件上) */
-   if(c&&!c.ret&&hitPart(q,c)){dragPart=c;dragDX=c.x-q.x;dragDY=c.y-q.y;hinting=false;play('pop');return;}
-   const other=PARTS.find(p=>!p.locked&&p!==c&&hitPart(q,p));
-   if(other){other.wig=0.5;play('wrong');setSub('先装'+c.name+'！',c.hint);return;}
-   hinting=true; /* 按住空白:只高亮目标位置,不自动归位 */
+   if(selected&&Math.hypot(q.x-c.ax,q.y-c.ay)<150){lockCurrent();return;}
+   if(c&&hitPart(q,c)){dragPart=c;dragDX=c.x-q.x;dragDY=c.y-q.y;dragMoved=0;hinting=false;play('pop');return;}
+   hinting=true;
  }else if(stage==='quiz'){
    if(inBtn(q,BTNS.quizA)){stage='quizOK';stageT=0;play('ding');setSub('对！这弯水叫水封','挡住下水道臭气');burst(225,560,30,['#57c8ff','#ffd93b','#7bd88a'],200);}
    else if(inBtn(q,BTNS.quizB)){wrongBtn=1;play('wrong');setSub('不对哦','再想想，它挡的是啥？');setTimeout(()=>wrongBtn=-1,450);}
@@ -294,22 +304,26 @@ canvas.addEventListener('pointerdown',e=>{
 });
 canvas.addEventListener('pointermove',e=>{
  if(!dragPart)return;const q=toGame(e);
- dragPart.x=clamp(q.x+dragDX,40,410);dragPart.y=clamp(q.y+dragDY,80,740);
- dragPart.r=dragPart.rot*0.35; /* 拖动时扶正大半,好对准 */
+ const nx=clamp(q.x+dragDX,36,414),ny=clamp(q.y+dragDY,150,712);
+ dragMoved+=Math.hypot(nx-dragPart.x,ny-dragPart.y);
+ dragPart.x=nx;dragPart.y=ny;dragPart.r=0;
+ nearTarget=Math.hypot(dragPart.x-dragPart.ax,dragPart.y-dragPart.ay)<150;
 });
+function lockCurrent(){
+ const p=cur();if(!p)return;
+ p.x=p.ax;p.y=p.ay;p.r=0;p.locked=true;selected=false;nearTarget=false;dragPart=null;
+ play('click');burst(p.ax,p.ay,26,['#ffd93b','#4ecdc4','#ffffff'],180);
+ currentIdx++;
+ if(currentIdx>=PARTS.length){stage='quiz';stageT=0;setSub('咔哒！8 件全装上了','先猜一个问题');}
+ else{placeCurrent();setSub('咔哒！'+p.name+'装好','还差 '+(PARTS.length-currentIdx)+' 件');setTimeout(nextHint,750);}
+}
 function endPointer(){
  hinting=false;
  if(dragPart){
    const p=dragPart;dragPart=null;
-   if(Math.hypot(p.x-p.ax,p.y-p.ay)<64){
-     p.x=p.ax;p.y=p.ay;p.r=0;p.locked=true;play('click');burst(p.ax,p.ay,22,['#ffd93b','#4ecdc4','#ffffff'],170);
-     currentIdx++;
-     if(currentIdx>=PARTS.length){stage='quiz';stageT=0;setSub('咔哒！8 件全装上了','先猜一个问题');}
-     else{setSub('咔哒！'+p.name+'装好','还差 '+(PARTS.length-currentIdx)+' 件');setTimeout(nextHint,800);}
-   }else{
-     play('wrong');p.ret={fx:p.x,fy:p.y,t:0}; /* 拖错弹回原处,不自动归位 */
-     setSub('位置不对，弹回去了',p.hint);
-   }
+   if(Math.hypot(p.x-p.ax,p.y-p.ay)<145){lockCurrent();}
+   else if(dragMoved<14){selected=true;play('pop');setSub('选好了：'+p.name,'再点发光的轮廓');}
+   else{selected=false;nearTarget=false;setSub('差一点点',p.hint+'，拖到发光处松手');}
  }
 }
 canvas.addEventListener('pointerup',endPointer);
@@ -318,6 +332,6 @@ let last=performance.now(),first=true;
 function loop(now){const dt=Math.min(0.04,(now-last)/1000);last=now;update(dt);draw();if(first){first=false;ready();}requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 window.__game={getState:()=>({stage,currentIdx,currentId:cur()?cur().id:null,hinting,locked:PARTS.filter(p=>p.locked).length,choice,
- parts:PARTS.map(p=>({id:p.id,x:Math.round(p.x),y:Math.round(p.y),ax:p.ax,ay:p.ay,locked:p.locked}))})};
+ selected,nearTarget,parts:PARTS.map(p=>({id:p.id,x:Math.round(p.x),y:Math.round(p.y),ax:p.ax,ay:p.ay,locked:p.locked}))})};
 </script>
 </body></html>
