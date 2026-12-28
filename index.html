@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>守路：无限尸潮 · 全新卡通版</title>
+<title>守路：无限尸潮 · 百炼版</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%;background:#7ed6ff;overflow:hidden;
@@ -60,7 +60,7 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
 #bossBar .name{font-weight:900;color:#ff6b5e;letter-spacing:.35em;font-size:14px;text-shadow:0 0 12px rgba(255,40,20,.8),0 2px 4px #000;margin-bottom:4px}
 #bossFill{background:linear-gradient(90deg,#c40000,#ff5147);box-shadow:0 0 14px rgba(255,40,20,.9)}
 #announce{top:21% !important;top:26%;text-align:center;opacity:0;transform:scale(1.6)}
-#announce .big{font-size:min(42px,10.5vw);white-space:nowrap;font-weight:900;letter-spacing:.08em;color:#ffd76e;
+#announce .big{font-size:min(44px,11vw);white-space:nowrap;font-weight:900;letter-spacing:.08em;color:#ffd76e;
  text-shadow:0 0 24px rgba(255,160,30,.65),0 3px 0 #6e1d00,0 6px 18px rgba(0,0,0,.85)}
 #announce .sub{font-size:16px;font-weight:700;color:#eaf3ff;text-shadow:0 2px 8px #000;margin-top:2px}
 #announce.show{animation:ann 1.9s ease-out forwards}
@@ -79,10 +79,10 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
  padding:0 22px calc(env(safe-area-inset-bottom,0px) + 30px);text-align:center;
  background:linear-gradient(180deg,rgba(80,190,255,.34) 0%,rgba(255,255,255,.02) 34%,rgba(255,240,180,.08) 58%,rgba(70,160,90,.42) 100%)}
 .titleTop{position:absolute;top:calc(env(safe-area-inset-top,0px) + 42px);left:0;right:0}
-.gameTitle{font-size:64px;font-weight:900;letter-spacing:.14em;line-height:1.05;margin:0;
+.gameTitle{font-size:66px;font-weight:900;letter-spacing:.14em;line-height:1.05;margin:0;
  background:linear-gradient(180deg,#ffffff 8%,#ffe45e 48%,#ff8a3c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
  filter:drop-shadow(0 4px 0 rgba(90,10,0,.85)) drop-shadow(0 10px 22px rgba(0,0,0,.9))}
-.gameSub{font-size:30px;font-weight:900;letter-spacing:.42em;color:#ff4d6d;margin-top:4px;text-shadow:0 0 22px rgba(255,50,30,.75),0 3px 0 #400b06,0 6px 16px #000}
+.gameSub{font-size:31px;font-weight:900;letter-spacing:.42em;color:#ff4d6d;margin-top:4px;text-shadow:0 0 22px rgba(255,50,30,.75),0 3px 0 #400b06,0 6px 16px #000}
 .tagline{margin-top:12px;font-size:15px;font-weight:800;color:#17324f;text-shadow:0 2px 8px #000}
 .modeTag{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:999px;font-size:13px;font-weight:900;letter-spacing:.2em;
  color:#8a4b00;border:2px solid #ffd76e;background:rgba(255,248,210,.92);box-shadow:0 0 16px rgba(255,170,40,.35)}
@@ -91,13 +91,13 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
 #achToast{top:118px !important;top:calc(env(safe-area-inset-top,0px) + 196px);text-align:center;opacity:0;transition:opacity .3s,transform .3s;transform:translateY(-8px)}
 #achToast.show{opacity:1;transform:none}
 #achToast span{display:inline-block;background:linear-gradient(180deg,#fff8d6,#ffe9a8);border:2px solid #ffb43c;color:#8a4b00;font-weight:900;font-size:14px;padding:7px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(180,110,0,.35)}
-.bigBtn{pointer-events:auto;width:min(300px,82%);padding:17px 0;border-radius:19px;font-size:25px;font-weight:900;letter-spacing:.12em;color:#fff;
+.bigBtn{pointer-events:auto;width:min(310px,84%);padding:18px 0;border-radius:19px;font-size:25px;font-weight:900;letter-spacing:.12em;color:#fff;
  background:linear-gradient(180deg,#ffb43c,#ff6a3c 55%,#ff4d6d);border:3px solid #fff;
  box-shadow:0 10px 30px rgba(220,40,20,.5),inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.35);
  animation:btnPulse 1.5s ease-in-out infinite}
 .bigBtn:active{transform:scale(.965)}
 @keyframes btnPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
-.howto{margin-top:14px;font-size:13.5px;line-height:1.7;color:#17324f;font-weight:700;background:rgba(255,255,255,.82);border:2px solid #fff;border-radius:16px;padding:9px 16px;text-shadow:0 2px 6px #000}
+.howto{margin-top:15px;font-size:14px;line-height:1.7;color:#17324f;font-weight:700;background:rgba(255,255,255,.82);border:2px solid #fff;border-radius:16px;padding:9px 16px;text-shadow:0 2px 6px #000}
 .howto b{color:#e06a00}
 #overScreen{display:none;background:linear-gradient(180deg,rgba(255,160,120,.5),rgba(255,248,210,.55) 45%,rgba(140,220,160,.78))}
 .overTitle{font-size:48px;font-weight:900;letter-spacing:.1em;color:#ff5147;text-shadow:0 0 26px rgba(255,40,20,.7),0 4px 0 #400b06,0 8px 20px #000}
@@ -118,20 +118,20 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
  padding:0 16px calc(env(safe-area-inset-bottom,0px) + 18px);
  background:linear-gradient(180deg,rgba(140,220,255,.18),rgba(255,248,210,.72) 46%,rgba(255,255,255,.94))}
 #upHead{text-align:center;margin-bottom:14px}
-#upHead .t{font-size:31px;font-weight:900;letter-spacing:.1em;color:#0090d6;text-shadow:0 0 22px rgba(50,200,255,.75),0 3px 0 #06384a,0 6px 16px #000}
+#upHead .t{font-size:33px;font-weight:900;letter-spacing:.1em;color:#0090d6;text-shadow:0 0 22px rgba(50,200,255,.75),0 3px 0 #06384a,0 6px 16px #000}
 #upHead .s{font-size:14px;color:#e06a00;font-weight:700;margin-top:4px;text-shadow:0 2px 6px #000}
-.card{pointer-events:auto;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 16px;margin-top:11px;border-radius:19px;
+.card{pointer-events:auto;display:flex;align-items:center;gap:15px;width:100%;text-align:left;padding:16px 17px;margin-top:11px;border-radius:19px;
  background:linear-gradient(180deg,#ffffff, #e8f7ff);border:3px solid var(--c,#5aa2ff);color:#17324f;
  box-shadow:0 10px 26px rgba(0,0,0,.6),0 0 18px color-mix(in srgb,var(--c,#5aa2ff) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.16);
  animation:cardIn .38s cubic-bezier(.2,1.5,.4,1) backwards}
 .card:nth-child(2){animation-delay:.07s}.card:nth-child(3){animation-delay:.14s}
 @keyframes cardIn{from{opacity:0;transform:translateY(34px) scale(.94)}to{opacity:1;transform:none}}
 .card:active{transform:scale(.97)}
-.card .ico{flex:0 0 62px;width:62px;height:62px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:33px;
+.card .ico{flex:0 0 66px;width:66px;height:66px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:33px;
  background:radial-gradient(120% 120% at 30% 20%,color-mix(in srgb,var(--c) 55%,#fff 8%),color-mix(in srgb,var(--c) 30%,#060b14));
  border:1px solid var(--c);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.5)}
 .card .body{flex:1;min-width:0}
-.card .name{font-size:21px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card .name{font-size:22px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .tag{font-size:10.5px;font-weight:900;letter-spacing:.08em;padding:2px 8px;border-radius:999px;color:#08111e;background:var(--c)}
 .tag.evo{background:linear-gradient(90deg,#ffd76e,#ff9a2e);color:#3a1c00;box-shadow:0 0 14px rgba(255,190,60,.8)}
 .card .desc{font-size:14.5px;color:#41627f;margin-top:4px;line-height:1.45}
@@ -151,10 +151,10 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
 #skillHint{text-align:center;font-size:12px;font-weight:900;color:#17324f;text-shadow:0 2px 6px #000;margin-bottom:7px;letter-spacing:.06em}
 #skillHint b{color:#e06a00}
 #skillBtns{display:flex;gap:6px;justify-content:center;flex-wrap:nowrap}
-.skillBtn{pointer-events:auto;position:relative;width:min(62px,15.2vw);height:min(62px,15.2vw);border-radius:19px;overflow:hidden;flex:0 0 auto;
+.skillBtn{pointer-events:auto;position:relative;width:min(64px,15.6vw);height:min(64px,15.6vw);border-radius:19px;overflow:hidden;flex:0 0 auto;
  background:radial-gradient(120% 120% at 30% 18%,color-mix(in srgb,var(--c) 52%,#fff 6%),color-mix(in srgb,var(--c) 26%,#060b14));
  border:2px solid var(--c);box-shadow:0 7px 20px rgba(0,0,0,.62),inset 0 2px 0 rgba(255,255,255,.4)}
-.skillBtn .ico{font-size:30px;line-height:1;filter:drop-shadow(0 3px 5px rgba(0,0,0,.65))}
+.skillBtn .ico{font-size:32px;line-height:1;filter:drop-shadow(0 3px 5px rgba(0,0,0,.65))}
 .skillBtn .nm{position:absolute;left:0;right:0;bottom:3px;font-size:10.5px;font-weight:900;color:#fff;text-shadow:0 1px 4px #000;letter-spacing:.04em}
 .skillBtn .lv{position:absolute;top:3px;right:5px;font-size:10px;font-weight:900;color:#ffe9a8;text-shadow:0 1px 4px #000}
 .skillBtn .cdMask{position:absolute;inset:0;background:conic-gradient(rgba(2,5,12,.78) calc(var(--p,0)*1turn),transparent 0)}
@@ -169,7 +169,7 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
 /* ---------- 神器栏 / 神器三选一 ---------- */
 #bossBar{top:calc(env(safe-area-inset-top,0px) + 186px)}
 #artifactBar{top:calc(env(safe-area-inset-top,0px) + 140px);padding:0 10px;display:none;gap:5px;flex-wrap:wrap;max-width:78%}
-.aslot{width:34px;height:34px;border-radius:10px;position:relative;display:flex;align-items:center;justify-content:center;font-size:18px;
+.aslot{width:36px;height:36px;border-radius:10px;position:relative;display:flex;align-items:center;justify-content:center;font-size:18px;
  background:linear-gradient(180deg,rgba(24,20,44,.92),rgba(8,8,22,.86));border:1.5px solid var(--c,#9db4cc);
  box-shadow:0 3px 10px rgba(0,0,0,.55),0 0 10px color-mix(in srgb,var(--c,#9db4cc) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.2)}
 .aslot em{position:absolute;right:-3px;bottom:-4px;font-style:normal;font-size:9.5px;font-weight:900;background:#0b1626;
@@ -208,24 +208,24 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
 html,body{background:#a8ddf2;color:var(--ink)}
 #wrap{background:linear-gradient(180deg,#a8ddf2,#dff3d8 58%,#fff1cf)}
 #stage{background:#cdeffd;box-shadow:0 0 0 1px rgba(35,64,90,.12),0 18px 60px rgba(35,64,90,.28)}
-#game canvas{filter:none}
-#vignette{background:radial-gradient(92% 78% at 50% 44%,transparent 68%,rgba(35,64,90,.14) 100%)}
-.panel{background:rgba(255,250,240,.94);border:1.5px solid rgba(255,255,255,.96);color:var(--ink);border-radius:16px;box-shadow:0 5px 16px rgba(35,64,90,.18),inset 0 1px 0 #fff;backdrop-filter:blur(8px)}
-#hud{padding-left:9px;padding-right:9px}.hudrow{gap:7px}
-.bar{background:#d9e5e8;border:0;height:15px}.bar b{color:#fff;text-shadow:0 1px 2px rgba(35,64,90,.55);font-size:11px}
+#game canvas{filter:saturate(1.07) brightness(1.02) contrast(1.03)}
+#vignette{background:radial-gradient(92% 78% at 50% 44%,transparent 68%,rgba(35,64,90,.09) 100%)}
+.panel{background:rgba(255,250,240,.94);border:1.5px solid rgba(255,255,255,.96);color:var(--ink);border-radius:18px;box-shadow:0 7px 20px rgba(35,64,90,.2),inset 0 1px 0 #fff;backdrop-filter:blur(8px)}
+#hud{padding-left:9px;padding-right:9px}.hudrow{gap:8px}
+.bar{background:#d9e5e8;border:0;height:16px}.bar b{color:#fff;text-shadow:0 1px 2px rgba(35,64,90,.55);font-size:11px}
 #hpFill{background:linear-gradient(90deg,#ff6b4a,#ff9a62);box-shadow:none}
 #xpFill{background:linear-gradient(90deg,#159a8c,#54c6b8);box-shadow:none}
 #lvTag{background:var(--gold);color:#5b3a08;border:1.5px solid #fff;box-shadow:0 3px 8px rgba(91,58,8,.22)}
-#timer{color:var(--ink);text-shadow:none;font-size:22px}
+#timer{color:var(--ink);text-shadow:none;font-size:24px}
 #diffTag,#threatTxt{color:#7a6a4f}
 #threatBar{background:#e4ddca}#threatFill{background:linear-gradient(90deg,#f2b544,#ff6b4a);box-shadow:none}
-#kills{color:var(--coral)}#killPanel small{color:var(--muted)}
-#soundBtn{color:var(--ink)}
-#targetBtn{pointer-events:auto;min-width:54px;height:40px;border-radius:13px;font-size:11px;font-weight:900;line-height:1.15;color:var(--ink)}
+#kills{color:var(--coral);font-size:21px}#killPanel small{color:var(--muted)}
+#soundBtn{color:var(--ink);width:42px;height:42px}
+#targetBtn{pointer-events:auto;min-width:58px;height:42px;border-radius:13px;font-size:11px;font-weight:900;line-height:1.15;color:var(--ink)}
 #targetBtn b{display:block;font-size:12px;color:var(--teal)}
 #comboTag{color:#ff7a45;text-shadow:0 2px 0 rgba(255,250,240,.9),0 4px 12px rgba(35,64,90,.2);top:calc(env(safe-area-inset-top,0px) + 92px)}
 #buildBar{top:calc(env(safe-area-inset-top,0px) + 92px)}
-.slot{background:rgba(255,250,240,.92);border:1.5px solid #fff;color:var(--ink);box-shadow:0 4px 12px rgba(35,64,90,.18)}
+.slot{width:40px;height:40px;background:rgba(255,250,240,.94);border:1.5px solid #fff;color:var(--ink);box-shadow:0 4px 12px rgba(35,64,90,.18)}
 .slot::after{background:var(--teal);box-shadow:none}.slot em{background:var(--ink);color:#fff;border-color:#fff}
 #artifactBar{top:calc(env(safe-area-inset-top,0px) + 136px)}
 .aslot{background:rgba(255,250,240,.94);border:1.5px solid var(--c,#d8c9a3);box-shadow:0 4px 12px rgba(35,64,90,.16)}
@@ -443,10 +443,10 @@ const AU = {
         comp.attack.value = 0.002; comp.release.value = 0.18;
         comp.connect(this.ctx.destination);
         this.master = this.ctx.createGain();
-        this.master.gain.value = this.muted ? 0 : 1.0;
+        this.master.gain.value = this.muted ? 0 : 1.08;
         this.master.connect(comp);
-        this.sfx = this.ctx.createGain(); this.sfx.gain.value = 1.0; this.sfx.connect(this.master);
-        this.mus = this.ctx.createGain(); this.mus.gain.value = 0.46; this.mus.connect(this.master);
+        this.sfx = this.ctx.createGain(); this.sfx.gain.value = 1.12; this.sfx.connect(this.master);
+        this.mus = this.ctx.createGain(); this.mus.gain.value = 0.52; this.mus.connect(this.master);
         // 程序混响：夜路空间（枪尾/吼声/爆炸/钟声）
         try {
           const irLen = Math.floor(this.ctx.sampleRate * 1.5);
@@ -456,7 +456,7 @@ const AU = {
             for (let i = 0; i < irLen; i++) { const w = Math.random() * 2 - 1;
               lp += 0.22 * (w - lp); d[i] = lp * Math.pow(1 - i / irLen, 2.4) * 1.15; } }
           this.verb = this.ctx.createConvolver(); this.verb.buffer = ir;
-          this.verbGain = this.ctx.createGain(); this.verbGain.gain.value = 0.4;
+          this.verbGain = this.ctx.createGain(); this.verbGain.gain.value = 0.34;
           this.verb.connect(this.verbGain); this.verbGain.connect(this.master);
           this.sfx.connect(this.verb);
         } catch (e) { this.verb = null; }
@@ -617,7 +617,7 @@ const AU = {
   },
   shot(kind, pan) {
     pan = pan || 0;
-    if (kind === 'gun' && !this.gate('gun', 38)) return;
+    if (kind === 'gun' && !this.gate('gun', 30)) return;
     if (kind === 'drone' && !this.gate('drone', 90)) return;
     if (kind === 'shotgun') {
       this.noise(0.34, 'lowpass', 3400, 1.0, pan, null, 0, 340);       // 膛口轰鸣
@@ -666,7 +666,7 @@ const AU = {
   },
   boom(big, pan) {
     pan = pan || 0;
-    if (!big && !this.gate('boom', 70)) return;
+    if (!big && !this.gate('boom', 56)) return;
     this.noise(0.06, 'highpass', 1700, 0.8, pan);
     this.noise(big ? 1.0 : 0.6, 'lowpass', big ? 680 : 1050, 1.0, pan, null, 0, 70);
     this.sub(big ? 92 : 118, 24, big ? 0.95 : 0.6, 1.0, pan);
@@ -675,7 +675,7 @@ const AU = {
   },
   zap(pan) {
     pan = pan || 0;
-    if (!this.gate('zap', 90)) return;
+    if (!this.gate('zap', 74)) return;
     for (let i = 0; i < 4; i++) this.noise(0.06, 'highpass', rr(3400, 6200), 0.34, pan, null, i * 0.04);
     this.noise(0.22, 'bandpass', 2400, 0.3, pan, null, 0, 480, 1.2);
     this.sub(176, 44, 0.24, 0.5, pan);
@@ -688,14 +688,14 @@ const AU = {
   },
   saw(pan) { this.sawSnd(pan); },
   hit(pan) { // 肉感命中：低通闷响+湿润中频+骨感短击
-    if (!this.gate('hit', 30)) return;
+    if (!this.gate('hit', 24)) return;
     pan = pan || 0;
     this.noise(0.07, 'lowpass', 880, 0.4, pan, null, 0, 320);
     this.noise(0.05, 'bandpass', 520, 0.26, pan, null, 0, 260, 1.1);
     this.sub(196, 74, 0.075, 0.3, pan);
   },
   crit() {
-    if (!this.gate('crit', 90)) return;
+    if (!this.gate('crit', 72)) return;
     this.noise(0.09, 'bandpass', 1900, 0.5, 0, null, 0, 620, 1.3);
     this.osc('sawtooth', 880, 196, 0.17, 0.3, 0, 0, null, 2400);
     this.sub(240, 52, 0.18, 0.55, 0);
@@ -713,14 +713,14 @@ const AU = {
     this.groan(0, true);
   },
   die(pan, big) {
-    if (!big && !this.gate('die', 48)) return;
+    if (!big && !this.gate('die', 38)) return;
     this.osc('sawtooth', big ? 98 : 162, 38, big ? 1.0 : 0.46, big ? 0.55 : 0.32, pan, 0, null, big ? 420 : 620);
     this.noise(big ? 0.8 : 0.3, 'lowpass', 560, big ? 0.9 : 0.5, pan, null, 0, 160);
     this.sub(big ? 74 : 104, 34, big ? 0.8 : 0.36, big ? 0.8 : 0.42, pan);
   },
   groan(pan, big) { // 低沉吼：锯齿+次低音+双共振峰+气息噪
     if (!this.ctx || this.muted) return;
-    if (!big && !this.gate('groan', 700)) return;
+    if (!big && !this.gate('groan', 560)) return;
     const c = this.ctx, t = c.currentTime;
     const base = big ? rr(62, 74) : rr(96, 148);
     const dur = big ? 1.5 : 0.95;
@@ -753,13 +753,13 @@ const AU = {
     this.noise(dur * 0.8, 'bandpass', base * 7, big ? 0.2 : 0.1, pan || 0, null, 0.05, base * 4, 1.1); // 气息
   },
   hurt() {
-    if (!this.gate('hurt', 160)) return;
+    if (!this.gate('hurt', 135)) return;
     this.osc('sawtooth', 284, 76, 0.28, 0.42, 0, 0, null, 900);
     this.noise(0.22, 'lowpass', 720, 0.66, 0, null, 0, 240);
     this.sub(128, 42, 0.3, 0.8, 0);
   },
   pickup(n) { // 经验拾取：柔和木琴式短音，连拾升调但不刺耳
-    if (!this.gate('pickup', 42)) return;
+    if (!this.gate('pickup', 34)) return;
     const f = 587 * Math.pow(1.059, Math.min(n, 12));
     this.osc('triangle', f, f * 0.99, 0.16, 0.2, rr(-0.25, 0.25));
     this.osc('sine', f * 2, f * 1.98, 0.1, 0.07, 0);
@@ -769,7 +769,7 @@ const AU = {
     const n = rarity >= 3 ? 6 : rarity === 2 ? 5 : 4;
     for (let i = 0; i < n; i++) {
       const f = base[i];
-      this.osc('triangle', f, f, 0.65, 0.34, (i / n - 0.5) * 0.8, i * 0.075);
+      this.osc('triangle', f, f, 0.7, 0.42, (i / n - 0.5) * 0.8, i * 0.075);
       this.osc('sine', f * 2, f * 2, 0.4, 0.12, (i / n - 0.5) * 0.8, i * 0.075);
     }
     this.bell(rarity >= 2 ? 1046.5 : 783.99, rarity >= 3 ? 0.5 : 0.34, n * 0.075, 0);
@@ -778,7 +778,7 @@ const AU = {
   },
   dice() { for (let i = 0; i < 5; i++) this.noise(0.03, 'bandpass', rr(1800, 3200), 0.3, rr(-0.5, 0.5), null, i * 0.09, 1100, 2); },
   levelup() { // 升级号角
-    this.brass(196, 0.55, 0.5, 0); this.brass(261.63, 0.62, 0.52, 0.13); this.brass(392, 0.85, 0.55, 0.27);
+    this.brass(196, 0.55, 0.5, 0); this.brass(261.63, 0.62, 0.52, 0.13); this.brass(392, 0.92, 0.64, 0.27);
     this.bell(1046.5, 0.22, 0.3, 0);
     this.noise(0.55, 'highpass', 4600, 0.08, 0, null, 0.1, 8200);
   },
@@ -790,19 +790,19 @@ const AU = {
   horn() { this.brass(87.31, 1.0, 0.62, 0); this.brass(130.81, 1.0, 0.42, 0.04); this.brass(174.61, 0.9, 0.28, 0.08);
     this.sub(58, 44, 1.0, 0.7, 0); },
   streak(n) { const f = 440 * Math.pow(1.122, Math.min(n, 10));
-    this.brass(f, 0.34, 0.36, 0); this.brass(f * 1.335, 0.42, 0.36, 0.09); },
-  heartbeat() { this.sub(58, 38, 0.17, 1.0, 0); this.noise(0.05, 'lowpass', 320, 0.5, 0);
+    this.brass(f, 0.38, 0.44, 0); this.brass(f * 1.335, 0.46, 0.44, 0.09); },
+  heartbeat() { this.sub(60, 36, 0.19, 1.12, 0); this.noise(0.05, 'lowpass', 320, 0.5, 0);
     this.sub(52, 36, 0.15, 0.78, 0, 0.24); },
   revive() { this.brass(261.63, 0.8, 0.55, 0); this.brass(392, 0.9, 0.55, 0.16); this.brass(523.25, 1.15, 0.6, 0.34);
     this.bell(1046.5, 0.45, 0.36, 0); this.boom(true); },
-  shieldHit() { if (!this.gate('shield', 140)) return;
+  shieldHit() { if (!this.gate('shield', 115)) return;
     this.bell(1568, 0.2, 0, 0); this.noise(0.12, 'bandpass', 2600, 0.3, 0, null, 0, 1200, 1.6); },
   gameover() { [392, 349.23, 311.13, 261.63].forEach((f, i) => this.brass(f, 0.85, 0.46, i * 0.34));
     this.bell(196, 0.5, 0.2, 0); },
-  click() { this.noise(0.03, 'bandpass', 2100, 0.32, 0, null, 0, 1200, 1.8);
+  click() { this.noise(0.035, 'bandpass', 2300, 0.42, 0, null, 0, 1200, 1.8);
     this.osc('triangle', 740, 520, 0.06, 0.16, 0); },
   chest() { [659.25, 783.99, 987.77, 1318.5].forEach((f, i) => {
-      this.osc('triangle', f, f, 0.55, 0.34, (i - 1.5) * 0.22, i * 0.07); });
+      this.osc('triangle', f, f, 0.6, 0.42, (i - 1.5) * 0.22, i * 0.07); });
     this.bell(1318.5, 0.3, 0.3, 0);
     this.noise(0.4, 'highpass', 6200, 0.08, 0, null, 0, 10000); },
 };
@@ -903,7 +903,7 @@ const SKILL_CD = { shotgun: 2.8, sniper: 4.2, launcher: 5, lightning: 4, frost: 
   meteor: 7.2, tornado: 8.4, shockwave: 7.8, mines: 6.2, sunbeam: 6.8, crossbow: 3.4 };
 const isSkill = id => id in SKILL_CD;
 function skillCdMax(id) { const a = S.actives[id]; if (!a) return 0;
-  return SKILL_CD[id] * (a.evo ? 0.72 : 1) * Math.pow(0.94, a.lv - 1) * mods().cd; }
+  return SKILL_CD[id] * (a.evo ? 0.7 : 1) * Math.pow(0.925, a.lv - 1) * mods().cd; }
 /* 升级卡数值（与实际平衡一致） */
 const WSTAT = {
   gun: lv => '多道弹幕自动射击 · 双炮台协同',
@@ -933,18 +933,18 @@ const WSTAT = {
 const S = {};
 function resetRun() {
   Object.assign(S, {
-    mode: 'title', time: 0, kills: 0, level: 1, xp: 0, xpNeed: 60,
-    hp: 190, hpMax: 190, shield: 0, shieldMax: 0, wall:[270,270,270], wallMax:270, targetMode:'near', perfectCasts:0, dodges:0, wallBreaks:0, streak: 0, streakT: 0, bestStreak: 0,
+    mode: 'title', time: 0, kills: 0, level: 1, xp: 0, xpNeed: 52,
+    hp: 205, hpMax: 205, shield: 0, shieldMax: 0, wall:[292,292,292], wallMax:292, targetMode:'near', perfectCasts:0, dodges:0, wallBreaks:0, streak: 0, streakT: 0, bestStreak: 0,
     artifacts: {}, artPending: 0, artBoost: 0, artWaitT: 0, artCooldownT: 0, popupCount: 0, chainT: 1.2, gunShots: 0,
     stage: 1, bossKills: 0, eliteKills: 0, runAch: [], achQueue: [],
-    eventT: 75, firstArtT: 28, buffT: 0, buffDmg: 1,
+    eventT: 68, firstArtT: 24, buffT: 0, buffDmg: 1,
     metrics: { maxY: 0, maxY30: 0, maxOn: 0, front400T: 0, samples: 0, frontSum: 0 },
     actives: { gun: { lv: 1, evo: false, cd: 0 },
                shotgun: { lv: 1, evo: false, cd: 0.4, dur: 0 },
                lightning: { lv: 1, evo: false, cd: 0.9, dur: 0 },
                grenade: { lv: 1, evo: false, cd: 1.4, dur: 0 } }, passives: {},
-    refresh: 5, pendingLevels: 0, hurtCd: 0, boss: null,
-    surgeT: 52, eliteT: 52, bossT: 118, diffShown: 1, chestDrops: 0, artDrops: 0, events: 0,
+    refresh: 6, pendingLevels: 0, hurtCd: 0, boss: null,
+    surgeT: 48, eliteT: 48, bossT: 112, diffShown: 1, chestDrops: 0, artDrops: 0, events: 0,
   });
 }
 resetRun();
@@ -967,7 +967,7 @@ function mods() {
     luck: 1 + artLv('greed') * 0.45,
   };
 }
-const GUN_RANGE = Math.round(H * 0.6); // 主枪+炮台弹幕覆盖上半屏尸群，前线仍压到中屏
+const GUN_RANGE = Math.round(H * 0.62); // 主枪+炮台弹幕覆盖上半屏尸群，前线仍压到中屏
 /* 难度曲线：随时间无限递增 */
 function difficulty(t) {
   const m = t / 60;
@@ -976,9 +976,9 @@ function difficulty(t) {
     hpMul: 1 + m * 0.38 + Math.pow(m, 1.5) * 0.055 + Math.pow(Math.max(0, m - 2.5), 2) * 0.42,
     spMul: Math.min(1.42, 1 + m * 0.035),
     dmgMul: 1 + m * 0.18,
-    spawnEvery: Math.max(0.1, 0.24 * Math.pow(0.87, m)),
-    batch: 10 + Math.floor(m * 2.6),
-    cap: Math.min(142, 92 + Math.floor(m * 10)),
+    spawnEvery: Math.max(0.09, 0.22 * Math.pow(0.88, m)),
+    batch: 11 + Math.floor(m * 2.8),
+    cap: Math.min(150, 98 + Math.floor(m * 10)),
     fastP: t < 18 ? 0.04 : Math.min(0.3, 0.12 + m * 0.025),
     bruteP: t < 40 ? 0.015 : Math.min(0.13, 0.035 + m * 0.011),
     eliteP: t < 55 ? 0 : Math.min(0.05, 0.012 + m * 0.004),
@@ -1036,10 +1036,10 @@ class GameScene extends Phaser.Scene {
     this.buildBarricade();
     this.turretG = this.add.graphics().setDepth(31);
     this.turretCd = [0.05, 0.22]; this.turretAng = [-Math.PI / 2, -Math.PI / 2];
-    this.heroShadow = this.add.image(W / 2, HERO_Y + 6, 'shadow').setDisplaySize(104, 30).setDepth(18).setAlpha(0.8);
-    this.heroGlow = this.add.image(W / 2, HERO_Y - 62, 'glow').setDisplaySize(210, 210).setDepth(15).setAlpha(0.17).setTint(0xffc98a);
+    this.heroShadow = this.add.image(W / 2, HERO_Y + 6, 'shadow').setDisplaySize(114, 32).setDepth(18).setAlpha(0.72);
+    this.heroGlow = this.add.image(W / 2, HERO_Y - 62, 'glow').setDisplaySize(228, 228).setDepth(15).setAlpha(0.21).setTint(0xffc98a);
     this.hero = this.add.sprite(W / 2, HERO_Y, 'hero', 0).setDepth(30).setOrigin(0.5, 0.92);
-    this.hero.setDisplaySize(116, 145);
+    this.hero.setDisplaySize(124, 155);
     this.muzzle = this.add.image(0, 0, 'muzzle').setDepth(40).setVisible(false);
     this.heroPos = { x: W / 2, y: HERO_Y }; this.heroTarget = { x: W / 2, y: HERO_Y };
     this.heroFrameT = 0; this.heroRecoil = 0; this.facing = 1;
@@ -1050,14 +1050,14 @@ class GameScene extends Phaser.Scene {
     this.buildFog();
     // 环境氛围：飘浮余烬/尘埃 + 路灯光晕池（随路滚动）
     this.embers = [];
-    for (let i = 0; i < 26; i++) {
-      const e = this.add.circle(rr(0, W), rr(0, H), rr(1, 2.6), Math.random() < 0.6 ? 0xffd98a : 0xffffff, rr(0.18, 0.42)).setDepth(14);
+    for (let i = 0; i < 36; i++) {
+      const e = this.add.circle(rr(0, W), rr(0, H), rr(1.2, 3), Math.random() < 0.6 ? 0xffd98a : 0xffffff, rr(0.22, 0.5)).setDepth(14);
       this.embers.push({ o: e, vx: rr(-13, 13), vy: rr(16, 44), ph: rr(0, 6.28) });
     }
     this.lightPools = [];
     for (let i = 0; i < 4; i++) {
       const lp = this.add.image(i % 2 ? 66 : W - 66, i * 230 + 90, 'glow')
-        .setDisplaySize(190, 120).setDepth(2).setAlpha(0.07).setTint(0xffe2a8);
+        .setDisplaySize(208, 130).setDepth(2).setAlpha(0.09).setTint(0xffe2a8);
       this.lightPools.push(lp);
     }
     // 输入：拖动走位（手指下方留位防遮挡）
@@ -1067,9 +1067,9 @@ class GameScene extends Phaser.Scene {
     this.input.on('pointerup', () => { this.dragging = false; });
     this.input.on('pointerupoutside', () => { this.dragging = false; });
     this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT');
-    this.spawnT = 0.4; this.groanT = 2.5; this.heartT = 0; this.demoT = 0; this.pickupChain = 0;
+    this.spawnT = 0.25; this.groanT = 2.2; this.heartT = 0; this.demoT = 0; this.pickupChain = 0;
     this.hitstop = 0; this.shakeAmt = 0;
-    window.__game = { S, scene: this, difficulty, GUN_RANGE, ARTIFACTS, ACTIVES, SKILL_POOL, SKILL_SLOTS, ACHIEVEMENTS, version:'v11-cartoon-horizon' };
+    window.__game = { S, scene: this, difficulty, GUN_RANGE, ARTIFACTS, ACTIVES, SKILL_POOL, SKILL_SLOTS, ACHIEVEMENTS, version:'v12-hundred-polish' };
     this.syncHUD(); this.syncBuild();
     const best = JSON.parse(localStorage.getItem('zombieInfiniteBest') || 'null');
     if (best) $('bestLine').textContent = '★ 最佳纪录 ' + fmtTime(best.time) + ' · 击杀 ' + best.kills;
@@ -1336,18 +1336,18 @@ class GameScene extends Phaser.Scene {
     // 三段沙袋（新生成素材）
     for (let i = 0; i < 3; i++) {
       const cx = W * (i + 0.5) / 3;
-      this.add.sprite(cx, LINE_Y + 36, 'props', 1).setDisplaySize(154, 88).setDepth(18);
+      this.add.sprite(cx, LINE_Y + 36, 'props', 1).setDisplaySize(162, 92).setDepth(18);
     }
     // 木箱点缀
     for (const cx of [112, W - 112]) this.add.sprite(cx, LINE_Y + 22, 'props', 2).setDisplaySize(58, 58).setDepth(19);
     // 双炮塔本体（新素材），炮管方向由 turretG 叠加指示
-    this.turretImgs = [56, W - 56].map(cx => this.add.sprite(cx, LINE_Y + 18, 'props', 0).setDisplaySize(92, 92).setDepth(30));
+    this.turretImgs = [56, W - 56].map(cx => this.add.sprite(cx, LINE_Y + 18, 'props', 0).setDisplaySize(100, 100).setDepth(30));
   }
   buildFog() {
     this.fogs = [];
     for (let i = 0; i < 11; i++) {
       const f = this.add.image(rr(0, W), rr(0, H), 'fog')
-        .setDisplaySize(rr(300, 460), rr(100, 160)).setDepth(i < 4 ? 12 : 46).setAlpha(rr(0.02, 0.05));
+        .setDisplaySize(rr(300, 460), rr(100, 160)).setDepth(i < 4 ? 12 : 46).setAlpha(rr(0.012, 0.035));
       this.fogs.push({ o: f, vx: rr(-14, 14) || 9, vy: rr(10, 28) });
     }
   }
@@ -1552,7 +1552,7 @@ class GameScene extends Phaser.Scene {
     const d = difficulty(S.time);
     if (d.level > S.diffShown) {
       S.diffShown = d.level; S.stage = d.level;
-      S.hp = Math.min(S.hpMax, S.hp + S.hpMax * 0.06); S.wall = S.wall.map(v => Math.min(S.wallMax, v + 52)); // 过关小修，不回满
+      S.hp = Math.min(S.hpMax, S.hp + S.hpMax * 0.075); S.wall = S.wall.map(v => Math.min(S.wallMax, v + 60)); // 过关小修，不回满
       this.announce('🚩 第 ' + d.level + ' 关', '尸潮更密更硬 · 防线小修', '#ff8a3c', true);
       AU.horn(); this.checkAch();
     }
@@ -1605,22 +1605,22 @@ class GameScene extends Phaser.Scene {
   spawnZombie(type, x, y) {
     const d = difficulty(S.time);
     const base = {
-      normal: { tex: 'zombie', h: 88, hp: 48, sp: rr(38, 50), dmg: 3, r: 21, xp: 1, fps: 8 },
-      fast:   { tex: 'fast',   h: 84, hp: 42, sp: rr(62, 78), dmg: 3, r: 20, xp: 1, fps: 13 },
-      spitter:{ tex: 'fast',   h: 92, hp: 150, sp: rr(34, 42), dmg: 6, r: 22, xp: 4, fps: 9 },
-      armor:  { tex: 'brute',  h: 126, hp: 620, sp: rr(25, 32), dmg: 7, r: 34, xp: 7, fps: 6 },
-      brute:  { tex: 'brute',  h: 154, hp: 780, sp: rr(22, 29), dmg: 11, r: 40, xp: 8, fps: 5.5 },
-      elite:  { tex: 'brute',  h: 182, hp: 1500, sp: 25, dmg: 16, r: 46, xp: 22, fps: 6 },
-      boss:   { tex: 'brute',  h: 242, hp: 5200, sp: 21, dmg: 22, r: 60, xp: 55, fps: 5 },
+      normal: { tex: 'zombie', h: 90, hp: 46, sp: rr(39, 51), dmg: 3, r: 21, xp: 1, fps: 8 },
+      fast:   { tex: 'fast',   h: 86, hp: 40, sp: rr(63, 79), dmg: 3, r: 20, xp: 1, fps: 13 },
+      spitter:{ tex: 'fast',   h: 95, hp: 142, sp: rr(34, 42), dmg: 6, r: 22, xp: 4, fps: 9 },
+      armor:  { tex: 'brute',  h: 130, hp: 590, sp: rr(25, 32), dmg: 7, r: 34, xp: 7, fps: 6 },
+      brute:  { tex: 'brute',  h: 158, hp: 745, sp: rr(22, 29), dmg: 11, r: 40, xp: 8, fps: 5.5 },
+      elite:  { tex: 'brute',  h: 188, hp: 1420, sp: 25, dmg: 16, r: 46, xp: 22, fps: 6 },
+      boss:   { tex: 'brute',  h: 250, hp: 4950, sp: 21, dmg: 22, r: 60, xp: 55, fps: 5 },
     }[type];
     const hp = base.hp * d.hpMul * (type === 'boss' ? 1 + S.time / 240 : 1);
-    const pScale = perspScale(y); const shadow = this.add.image(x, y + 4, 'shadow').setDisplaySize(base.h * pScale * 0.72, base.h * pScale * 0.20).setDepth(16).setAlpha(0.35 + 0.45 * pScale);
+    const pScale = perspScale(y); const shadow = this.add.image(x, y + 4, 'shadow').setDisplaySize(base.h * pScale * 0.72, base.h * pScale * 0.20).setDepth(16).setAlpha(0.3 + 0.5 * pScale);
     const img = this.add.sprite(x, y, base.tex, Math.floor(rr(0, 8))).setDepth(20 + Math.random() * 6).setOrigin(0.5, 0.94);
     const hVar = base.h * rr(0.92, 1.08);
     img.setDisplaySize(hVar * pScale * 0.8, hVar * pScale);
     if (type === 'normal' || type === 'fast')
       img.setTint([0xffffff, 0xf4fff2, 0xfff7e8, 0xeefcff][Math.floor(Math.random() * 4)]);
-    img.setAlpha(0); this.tweens.add({ targets: img, alpha: 1, duration: 260, ease: 'Quad.easeOut' });
+    img.setAlpha(0); this.tweens.add({ targets: img, alpha: 1, duration: 185, ease: 'Quad.easeOut' });
     if (type === 'elite') img.setTint(0xffe45e);
     if (type === 'boss') img.setTint(0xf2c9b8);
     const z = { img, shadow, type, x, y, hp, hpMax: hp, sp: base.sp * d.spMul * rr(0.9, 1.1),
@@ -1628,12 +1628,12 @@ class GameScene extends Phaser.Scene {
       frame: rr(0, 8), baseTint: img.tintTopLeft, atkCd: 0, spitCd: rr(1.2, 2.2), spitTele: 0, spitTargetX: 0, flashT: 0, kx: 0, ky: 0, slowT: 0, slowMul: 1, burnT: 0, burnDps: 0,
       sawCd: 0, dead: false };
     if (type === 'brute' || type === 'elite') {
-      z.hpBg = this.add.rectangle(x, y - base.h * pScale - 8, 50 * Math.max(.45,pScale), 6, 0x2a0f12).setDepth(48).setStrokeStyle(1, 0x000000);
+      z.hpBg = this.add.rectangle(x, y - base.h * pScale - 9, 56 * Math.max(.45,pScale), 7, 0x2a0f12).setDepth(48).setStrokeStyle(1, 0x000000);
       z.hpFg = this.add.rectangle(x - 24 * Math.max(.45,pScale), y - base.h * pScale - 8, 48 * Math.max(.45,pScale), 4, type === 'elite' ? 0xffb43c : 0xff3b30).setOrigin(0, 0.5).setDepth(49);
     }
     if (type === 'elite' || type === 'boss') {
       z.aura = this.add.image(x, y - base.h * pScale * 0.45, 'glow').setDisplaySize(base.h * pScale * 1.5, base.h * pScale * 1.6)
-        .setDepth(17).setAlpha(0.32).setTint(type === 'boss' ? 0xff4030 : 0xffb43c);
+        .setDepth(17).setAlpha(0.38).setTint(type === 'boss' ? 0xff4030 : 0xffb43c);
     }
     if (type === 'spitter') { img.setTint(0xbfe3c8); z.baseTint = img.tintTopLeft; z.mark = this.add.text(x, y - base.h * pScale - 18, '喷吐', {fontSize:'12px',fontStyle:'bold',color:'#167a63',backgroundColor:'rgba(255,250,240,.88)',padding:{x:5,y:2}}).setOrigin(.5).setDepth(50); }
     if (type === 'armor') { img.setTint(0xcfd8dc); z.baseTint = img.tintTopLeft; z.mark = this.add.text(x, y - base.h * pScale - 18, '重甲·技能破', {fontSize:'12px',fontStyle:'bold',color:'#23405a',backgroundColor:'rgba(255,250,240,.9)',padding:{x:5,y:2}}).setOrigin(.5).setDepth(50); }
@@ -1678,7 +1678,7 @@ class GameScene extends Phaser.Scene {
     const kb = z.type === 'boss' ? 2 : z.type === 'brute' || z.type === 'elite' ? 9 : 26;
     if (opts.ang !== undefined) { z.kx += Math.cos(opts.ang) * kb; z.ky += Math.sin(opts.ang) * kb * 0.7; }
     if (!opts.silentNum) this.dmgNum(z.x + rr(-15, 15), z.y - z.h * 0.82, final, crit, special);
-    const nP = crit ? 16 : 8;
+    const nP = crit ? 22 : 11;
     for (let i = 0; i < nP && this.parts.length < 420; i++) {
       const p = this.add.circle(z.x + rr(-13, 13), z.y - z.h * rr(0.3, 0.75), rr(2, 5.2), crit ? 0xd80f16 : 0xa81218, 0.95).setDepth(42);
       const a = opts.ang !== undefined ? opts.ang : rr(0, 6.28);
@@ -1690,7 +1690,7 @@ class GameScene extends Phaser.Scene {
     if (z.hp <= 0) this.killZombie(z);
   }
   dmgNum(x, y, val, crit, special) {
-    if (this.nums.length > 42) { const old = this.nums.shift(); old.t.destroy(); }
+    if (this.nums.length > 34) { const old = this.nums.shift(); old.t.destroy(); }
     const label = special === 'execute' ? '🪓 秒杀!' : special === 'tenfold' ? '💥×10 ' + Math.round(val)
       : (crit ? '暴击 ' : '') + Math.round(val);
     const t = this.add.text(x, y, label, {
@@ -1707,7 +1707,7 @@ class GameScene extends Phaser.Scene {
     if (z.type === 'boss') S.bossKills++;
     if (z.type === 'elite') S.eliteKills++;
     if (S.kills % 10 === 0 || z.type === 'boss') this.checkAch();
-    S.streak = S.streakT > 0 ? S.streak + 1 : 1; S.streakT = 1.6;
+    S.streak = S.streakT > 0 ? S.streak + 1 : 1; S.streakT = 1.9;
     S.bestStreak = Math.max(S.bestStreak, S.streak);
     const names = { 10: '十连杀！', 20: '势不可挡！', 35: '尸潮粉碎者！', 55: '弹幕之王！', 80: '无双割草！', 120: '尸山血海！' };
     if (names[S.streak]) { this.announce(names[S.streak], '连杀 x' + S.streak, '#ff8a5e', true); AU.streak(Math.min(S.streak, 18)); }
@@ -1715,7 +1715,7 @@ class GameScene extends Phaser.Scene {
     const b = this.add.image(z.x, z.y - 4, 'blood').setDepth(3)
       .setDisplaySize(z.h * rr(0.55, 0.8), z.h * rr(0.3, 0.46)).setRotation(rr(0, 6.28)).setAlpha(0.26).setTint(0x5e201c);
     this.bloods.push({ img: b, life: 13 });
-    if (this.bloods.length > 60) { const old = this.bloods.shift(); old.img.destroy(); }
+    if (this.bloods.length > 78) { const old = this.bloods.shift(); old.img.destroy(); }
     z.img.clearTint();
     if (z.type === 'elite') z.img.setTint(0xffe45e);
     this.tweens.add({ targets: z.img, rotation: (Math.random() < 0.5 ? -1 : 1) * 1.42, alpha: 0,
@@ -1775,7 +1775,7 @@ class GameScene extends Phaser.Scene {
     this.gems.push({ img, glow, x, y, val: 0, artifact: 1, boost: boost ? 1 : 0, vx: 0, vy: 0, t: 0 });
   }
   queueArtifact(boost) { // 神器先入库攒着，攒够3件或等一阵再统一选，不打断射击
-    if (S.artPending === 0) S.artWaitT = 30;
+    if (S.artPending === 0) S.artWaitT = 26;
     S.artPending++; if (boost) S.artBoost = 1;
     if (S.artPending === 1 || S.artPending === 3) this.announce('✦ 神器入库 ×' + S.artPending, '攒够 3 件或稍后统一选，先看弹幕', '#c86bff', true);
   }
@@ -1836,10 +1836,10 @@ class GameScene extends Phaser.Scene {
   explode(x, y, radius, dmg, col) {
     const m = mods();
     const R = radius * m.area;
-    const glow = this.add.image(x, y, 'glow').setDepth(43).setDisplaySize(R * 1.9, R * 1.9).setAlpha(0.8).setTint(col || 0xff9a2e);
+    const glow = this.add.image(x, y, 'glow').setDepth(43).setDisplaySize(R * 2.1, R * 2.1).setAlpha(0.88).setTint(col || 0xff9a2e);
     const core = this.add.circle(x, y, R * 0.3, 0xfff2cf, 0.9).setDepth(44);
     this.tweens.add({ targets: [glow, core], scale: 1.45, alpha: 0, duration: 260, onComplete: () => { glow.destroy(); core.destroy(); } });
-    const ring = this.add.circle(x, y, R * 0.55).setStrokeStyle(2.5, col || 0xff9a2e, 0.75).setDepth(45);
+    const ring = this.add.circle(x, y, R * 0.55).setStrokeStyle(3.2, col || 0xff9a2e, 0.85).setDepth(45);
     this.tweens.add({ targets: ring, scale: 1.8, alpha: 0, duration: 320, onComplete: () => ring.destroy() });
     for (let i = 0; i < 5 && this.parts.length < 300; i++) {
       const sm = this.add.circle(x + rr(-R * 0.3, R * 0.3), y + rr(-R * 0.25, R * 0.25), rr(7, 14), 0x2c3038, 0.4).setDepth(42);
@@ -1890,7 +1890,7 @@ class GameScene extends Phaser.Scene {
       if (z.dead || z.y < 205 || z.y > H + 24 || z.x < -30 || z.x > W + 30) continue; // 地平线远处先走近再交火
       const d = Math.sqrt(dist2(x, y, z.x, z.y - z.h * 0.4));
       if (d > (maxD || 9999)) continue;
-      let sc = z.y * 1.15 - d * 0.32; if (S.targetMode === 'big') sc += Math.min(420, z.hpMax * 0.16) + (z.type==='spitter'?180:0); if (S.targetMode === 'dense') { let n=0; for (const o of this.zombies) if(!o.dead && Math.abs(o.x-z.x)<95 && Math.abs(o.y-z.y)<95) n++; sc += n * 16; }
+      let sc = z.y * 1.15 - d * 0.32; if (S.targetMode === 'big') sc += Math.min(460, z.hpMax * 0.17) + (z.type==='spitter'?220:0); if (S.targetMode === 'dense') { let n=0; for (const o of this.zombies) if(!o.dead && Math.abs(o.x-z.x)<95 && Math.abs(o.y-z.y)<95) n++; sc += n * 19; }
       if (sc > bs) { bs = sc; best = z; }
     }
     return best;
@@ -1957,7 +1957,7 @@ class GameScene extends Phaser.Scene {
     a.cd = skillCdMax(id);
     const denseN = this.zombies.filter(z=>!z.dead && z.y>430).length;
     const dangerN = this.zombies.filter(z=>!z.dead && z.y>540).length;
-    if (denseN >= 42 || dangerN >= 16) { a.cd *= 0.72; S.perfectCasts++; this.skillPop('◎ 完美时机！冷却 -28%', '#f2b544'); this.tip('完美时机：技能返还冷却'); }
+    if (denseN >= 38 || dangerN >= 14) { a.cd *= 0.68; S.perfectCasts++; this.skillPop('◎ 完美时机！冷却 -28%', '#f2b544'); this.tip('完美时机：技能返还冷却'); }
     this.skillPop(ACTIVES[id].icon + ' ' + (evo ? ACTIVES[id].evoName : ACTIVES[id].name), ACTIVES[id].col);
     if (id === 'shotgun') {
       const volleys = evo ? 3 : lv >= 3 ? 2 : 1;
@@ -2232,7 +2232,7 @@ class GameScene extends Phaser.Scene {
           const base = Math.atan2(t.y - t.h * 0.45 - mp.y, t.x - mp.x);
           this.facing = t.x >= this.heroPos.x ? 1 : -1;
           const pellets = gun.evo ? 7 : 3 + Math.floor((gun.lv - 1) / 2);
-          const aligned = Math.abs(t.x - this.heroPos.x) < 58; const dmg = (gun.evo ? 21 : 11 + gun.lv * 2.6) * m.dmg * (aligned ? 1.38 : 0.86); if (aligned && Math.random()<0.08) this.skillPop('对位 +38%', '#159a8c');
+          const aligned = Math.abs(t.x - this.heroPos.x) < 66; const dmg = (gun.evo ? 21 : 11 + gun.lv * 2.6) * m.dmg * (aligned ? 1.44 : 0.88); if (aligned && Math.random()<0.08) this.skillPop('对位 +38%', '#159a8c');
           S.gunShots++;
           const critForce = artLv('critsure') && S.gunShots % 8 === 0 ? true : undefined;
           const tints = [0xff8ad8, 0xffb43c, 0x7df3ff, 0xff8ad8, 0xffe45e];
@@ -2406,20 +2406,20 @@ class GameScene extends Phaser.Scene {
     // 进化优先：满级主动 + 已有对应被动
     for (const [id, a] of Object.entries(S.actives)) {
       if (a.lv >= 6 && !a.evo && pLv(ACTIVES[id].pair) > 0)
-        pool.push({ kind: 'evo', id, weight: 100 });
+        pool.push({ kind: 'evo', id, weight: 112 });
     }
     const skillCount = Object.keys(S.actives).filter(id => id !== 'gun').length;
     const passiveCount = Object.keys(S.passives).length;
     for (const id of Object.keys(ACTIVES)) {
       const a = S.actives[id];
-      if (a && a.lv < 6) pool.push({ kind: 'activeUp', id, weight: 58 });
+      if (a && a.lv < 6) pool.push({ kind: 'activeUp', id, weight: 64 });
       // 20技能池选满6个后不能选新技能，只能升级已有技能/进化（主枪不占槽）
-      else if (!a && id !== 'gun' && skillCount < SKILL_SLOTS) pool.push({ kind: 'activeNew', id, weight: 70 });
+      else if (!a && id !== 'gun' && skillCount < SKILL_SLOTS) pool.push({ kind: 'activeNew', id, weight: 78 });
     }
     for (const id of Object.keys(PASSIVES)) {
       const lv = pLv(id);
       if (lv > 0 && lv < 6) pool.push({ kind: 'passiveUp', id, weight: 26 });
-      else if (lv === 0 && passiveCount < 6) pool.push({ kind: 'passiveNew', id, weight: 24 });
+      else if (lv === 0 && passiveCount < 6) pool.push({ kind: 'passiveNew', id, weight: 27 });
     }
     // 抽 3 个不重复；进化卡保底进
     const picks = [];
@@ -2654,7 +2654,7 @@ class GameScene extends Phaser.Scene {
     if (S.shieldMax > 0) S.shield = Math.min(S.shieldMax, S.shield + dt * 1.6);
     if (S.firstArtT > 0) { S.firstArtT -= dt; if (S.firstArtT <= 0) this.dropArtifact(rr(110, W - 110), 330, false); }
     S.eventT -= dt;
-    if (S.eventT <= 0) { S.eventT = rr(78, 105); this.randomEvent(); } // 事件拉稀，少打断
+    if (S.eventT <= 0) { S.eventT = rr(72, 98); this.randomEvent(); } // 事件拉稀，少打断
     // 神器统一选：攒够3件或等满30秒，且距上次弹窗26秒以上才弹
     if (S.artCooldownT > 0) S.artCooldownT -= dt;
     if (S.artPending > 0 && S.artWaitT > 0) S.artWaitT -= dt;
@@ -2782,15 +2782,15 @@ class GameScene extends Phaser.Scene {
       }
     }
   }
-  tip(txt) { const el=$('strategyTip'); if(!el) return; el.textContent=txt; el.classList.add('show'); clearTimeout(this._tipT); this._tipT=setTimeout(()=>el.classList.remove('show'),2600); }
+  tip(txt) { const el=$('strategyTip'); if(!el) return; el.textContent=txt; el.classList.add('show'); clearTimeout(this._tipT); this._tipT=setTimeout(()=>el.classList.remove('show'),3000); }
   laneOf(x){ return x < W/3 ? 0 : x < W*2/3 ? 1 : 2; }
   hurtWall(z) {
     const lane=this.laneOf(z.x);
     if (S.wall[lane] > 0) {
-      S.wall[lane]=Math.max(0,S.wall[lane]-z.dmg*0.42);
+      S.wall[lane]=Math.max(0,S.wall[lane]-z.dmg*0.38);
       this.cameras.main.shake(90,0.0035); AU.hurt();
       if (S.wall[lane]<=0) { S.wallBreaks++; this.announce(['左段防线破了！','中段防线破了！','右段防线破了！'][lane],'僵尸会直接咬人，快补位清场','#ff8a70',true); }
-      else if (S.wall[lane] < S.wallMax*0.35) this.tip(['左段防线告急','中段防线告急','右段防线告急'][lane]+'：站过去集火');
+      else if (S.wall[lane] < S.wallMax*0.42) this.tip(['左段防线告急','中段防线告急','右段防线告急'][lane]+'：站过去集火');
       this.syncHUD();
     } else this.hurtHero(z.dmg);
   }
@@ -2864,11 +2864,11 @@ class GameScene extends Phaser.Scene {
             const tx=this.heroPos.x;
             const img=this.add.circle(z.x,z.y-z.h*0.72,11,0x58b368,0.96).setDepth(46).setStrokeStyle(3,0xeaffea,0.9);
             const mark=this.add.ellipse(tx,HERO_Y-18,116,30,0xff6b4a,0.24).setDepth(15).setStrokeStyle(3,0xff6b4a,0.85);
-            this.spits.push({img,mark,x0:z.x,y0:z.y-z.h*0.72,x1:tx,y1:HERO_Y-24,t:0,dur:0.82,dmg:z.dmg*2.1});
+            this.spits.push({img,mark,x0:z.x,y0:z.y-z.h*0.72,x1:tx,y1:HERO_Y-24,t:0,dur:0.88,dmg:z.dmg*1.95});
             AU.zap((z.x/W)*2-1);
           }
         } else if (z.spitCd <= 0) {
-          z.spitCd = rr(2.7,3.6); z.spitTele = 0.85;
+          z.spitCd = rr(2.9,3.8); z.spitTele = 0.95;
           this.tip('喷吐僵尸瞄准你：立刻左右横移');
           this.skillPop('⚠ 横移躲喷吐','#ff6b4a');
         }
@@ -2891,7 +2891,7 @@ class GameScene extends Phaser.Scene {
         if (z.atkCd <= 0) {
           z.atkCd = 1.65;
           if (artLv('thorns')) { this.damageZombie(z, artLv('thorns') * 26, { ang: -Math.PI / 2 }); z.ky -= 120; if (z.dead) continue; }
-          if (Math.abs(z.x-this.heroPos.x)<62 && S.wall[this.laneOf(z.x)]<=0) this.hurtHero(z.dmg); else this.hurtWall(z);
+          if (Math.abs(z.x-this.heroPos.x)<58 && S.wall[this.laneOf(z.x)]<=0) this.hurtHero(z.dmg); else this.hurtWall(z);
           this.tweens.add({ targets: z.img, scaleX: z.img.scaleX * 1.09, scaleY: z.img.scaleY * 1.09, duration: 110, yoyo: true });
           z.ky -= 96;
         }
@@ -2993,7 +2993,7 @@ class GameScene extends Phaser.Scene {
     }
     let tx = ws ? wx / ws : W / 2;
     const weakLane=S.wall.indexOf(Math.min(...S.wall));
-    if (S.wall[weakLane] < S.wallMax*0.55) tx=(weakLane+0.5)*W/3;
+    if (S.wall[weakLane] < S.wallMax*0.6) tx=(weakLane+0.5)*W/3;
     const incoming=(this.spits||[]).find(sp=>Math.abs(this.heroPos.x-sp.x1)<78);
     if (incoming) tx=incoming.x1 + (incoming.x1<W/2?150:-150);
     if (!ws) tx = W / 2;
